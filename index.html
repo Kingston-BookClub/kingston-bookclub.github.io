@@ -57,7 +57,7 @@ title: Home
       <p class="muted">{{ next.location | default: site.club.meeting_place }}</p>
       <div class="actions">
         <a class="btn primary" href="{{ next.url | relative_url }}">Details &amp; reading guide</a>
-        <a class="btn ghost" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+        <a class="btn ghost" rel="noopener" target="_blank" href="{% include gcal-url.html s=next %}">Add to Google Calendar</a>
       </div>
     </div>
     <div class="next-cover">{% include cover.html s=next %}</div>

@@ -2,7 +2,9 @@
 
 A bilingual (English / فارسی) book-club website for GitHub Pages. It is built
 with Jekyll and plain modern CSS. The only JavaScript is a few lines that
-remember the light/dark theme choice; everything else works without it.
+remember the light/dark theme choice, a small script that sends the forms
+without leaving the page, and the optional visit counter (below); everything
+else works without it.
 
 ## Add a book or session (in the browser)
 
@@ -57,11 +59,31 @@ The site works out each session's status from its date:
 
 ## Site settings
 
-Edit [`_config.yml`](_config.yml) to set the club name, the email address, the
-meeting place and map, social links, and `club.repo` (used by "Suggest a book",
-which opens a GitHub issue form). To receive contact-form messages, create a
-free form at [Formspree](https://formspree.io) and paste its endpoint into
-`club.form_endpoint`. Until then the form falls back to `mailto:`.
+Edit [`_config.yml`](_config.yml) to set the club name, the meeting place and
+map, social links and the club email (`club.email`). The address appears only
+as an "Email us" link, never as plain text; the forms below are the main way
+to reach the club, and they keep the inbox out of most spam.
+
+### Contact and "Suggest a book" forms
+Both forms (`/contact/` and `/suggest/`) are sent by [Formspree](https://formspree.io).
+1. Sign up (free: 50 messages a month) with the club's email address.
+2. Create a form and copy its endpoint, e.g. `https://formspree.io/f/abcdwxyz`.
+3. Paste it into `club.form_endpoint` in `_config.yml` and commit.
+   (It is already set; repeat only if you ever replace the form.)
+
+If the endpoint is empty, both pages show a short "being set up" note instead
+of a form. Suggestions arrive as private emails; nothing is posted publicly.
+In Formspree's dashboard you can add a second recipient or turn on reCAPTCHA.
+The forms also carry a hidden spam-trap field.
+
+### Visit statistics
+The site can count visits with [GoatCounter](https://www.goatcounter.com): no
+cookies, no personal data, so no consent banner. Sign up, then put your site
+code (the `xyz` in `xyz.goatcounter.com`) into `analytics.goatcounter`. It only
+runs on the live site, never in local preview, and a short note appears in the
+footer. To keep your own visits out, open the live site once and run
+`localStorage.setItem('skipgc', 't')` in the browser console. Leave the
+setting empty to turn statistics off.
 
 The menu is in `_data/navigation.yml`, the rotating quotes are in
 `_data/quotes.yml`, and the English/Persian UI labels are in `_data/i18n.yml`.
@@ -115,12 +137,14 @@ If you have Ruby installed instead: `bundle install && bundle exec jekyll serve`
 - Library: every book on an arched cover, with language and genre filters done
   in pure CSS (`:has()`).
 - Meetings: an upcoming and per-year timeline, plus a calendar feed
-  (`/calendar.ics`) that people can subscribe to.
+  (`/calendar.ics`, with `webcal://` subscribe links) and an "Add to Google
+  Calendar" button for each upcoming book.
 - Session pages: facts, rating, resources, quotes, discussion questions, a
   photo gallery with a popover lightbox, previous/next links, a
   reading-progress bar, and print styles for discussion guides.
-- About (with FAQ), Contact (form, map, links) and a custom 404 page.
-- An RSS feed of new books (`/feed.xml`), SEO and social-card tags, and a
+- About (with FAQ), Contact (form, map, links), a private Suggest-a-book form
+  and a custom 404 page.
+- An Atom feed of new books (`/feed.xml`, works in any RSS reader), SEO and social-card tags, and a
   sitemap.
 - Light and dark themes (a switch in the header; follows the system setting
   until a visitor picks one), a responsive layout from phone to desktop, and

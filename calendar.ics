@@ -12,8 +12,11 @@ VERSION:2.0
 PRODID:-//{{ site.title }}//Book club calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+NAME:{{ site.title }}
 X-WR-CALNAME:{{ site.title }}
 X-WR-TIMEZONE:{{ site.timezone }}
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
 BEGIN:VTIMEZONE
 TZID:America/Toronto
 BEGIN:DAYLIGHT
@@ -39,6 +42,7 @@ DTEND;TZID={{ site.timezone }}:{{ end | date: '%Y%m%dT%H%M%S' }}
 SUMMARY:{{ site.title | replace: ',', '\,' }}: {{ s.title | replace: ',', '\,' | replace: ';', '\;' }}
 LOCATION:{{ s.location | default: site.club.meeting_place | replace: ',', '\,' | replace: ';', '\;' }}
 URL:{{ s.url | absolute_url }}
-DESCRIPTION:{{ s.book_author | replace: ',', '\,' }} — {{ s.url | absolute_url }}
+DESCRIPTION:{{ s.book_author | replace: ',', '\,' }}
+  — {{ s.url | absolute_url }}
 END:VEVENT
 {% endfor %}END:VCALENDAR

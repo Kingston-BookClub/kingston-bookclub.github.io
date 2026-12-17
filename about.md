@@ -62,6 +62,6 @@ Absolutely. Most conversations happen in English, and we happily translate for e
 <details markdown="1">
 <summary>How are books chosen?</summary>
 
-Anyone can [suggest a book](https://github.com/{{ site.club.repo }}/issues/new?template=suggest-book.yml).
+Anyone can [suggest a book]({{ '/suggest/' | relative_url }}).
 Every few months we vote on the shortlist.
 </details>

@@ -1,0 +1,43 @@
+---
+title: Suggest a book
+title_fa: پیشنهاد کتاب
+lede: Got a book the club should read? Tell us — your suggestion goes privately to the organisers, not onto a public page.
+permalink: /suggest/
+layout: default
+---
+<header class="page-hero">
+  <div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="hero-fa" lang="fa">{{ page.title_fa }}</p>
+    <p class="lede">{{ page.lede }}</p>
+  </div>
+</header>
+
+<div class="wrap page-body narrow">
+  <section class="card">
+    {%- if site.club.form_endpoint and site.club.form_endpoint != "" %}
+    <form class="form" action="{{ site.club.form_endpoint }}" method="POST" data-ajax data-success="Thank you! Your suggestion has been sent to the organisers.">
+      <input type="hidden" name="_subject" value="Book suggestion — Kingston Book Club website">
+      <input type="hidden" name="topic" value="Book suggestion">
+      <label>Title <input name="book_title" placeholder="e.g. The Blind Owl / بوف کور" required></label>
+      <label>Author <input name="book_author" required></label>
+      <label>Language we would read it in
+        <select name="language">
+          <option>English</option>
+          <option>فارسی</option>
+          <option>Either</option>
+        </select>
+      </label>
+      <label>Why this book? <textarea name="why" rows="5" placeholder="A sentence or two to convince the club"></textarea></label>
+      <label>Your name <span class="muted">(optional)</span> <input name="name" autocomplete="name"></label>
+      <label>Your email <span class="muted">(optional — only if you'd like a reply)</span> <input type="email" name="email" autocomplete="email"></label>
+      {% include form-extras.html %}
+      <button class="btn primary" type="submit">Send suggestion</button>
+      <p class="form-hint">Suggestions are read only by the organisers. We shortlist a few every couple of months and vote together.</p>
+    </form>
+    <script src="{{ '/assets/js/form.js' | relative_url }}" defer></script>
+    {%- else %}
+    <p>The suggestion form is being set up. In the meantime, bring your idea to our Telegram group or to the next meeting.</p>
+    {%- endif %}
+  </section>
+</div>

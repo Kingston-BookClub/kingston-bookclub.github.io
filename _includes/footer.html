@@ -8,6 +8,9 @@
         <span class="brand-fa" lang="fa" dir="rtl">{{ site.title_fa }}</span></span>
       </a>
       <p>{{ site.description }}</p>
+      {%- if jekyll.environment == "production" and site.analytics.goatcounter and site.analytics.goatcounter != "" %}
+      <p class="muted"><small>Visits are counted privately (GoatCounter): no cookies, no personal data.</small></p>
+      {%- endif %}
     </section>
     <section>
       <h2>Explore</h2>
@@ -22,10 +25,13 @@
     <section>
       <h2>Stay in touch</h2>
       <ul class="footer-links">
-        <li><a href="{{ '/calendar.ics' | relative_url }}">Meeting calendar (.ics)</a></li>
-        <li><a href="{{ '/feed.xml' | relative_url }}">New books feed (RSS)</a></li>
+        <li><a href="{{ '/calendar.ics' | absolute_url | replace: 'https://', 'webcal://' | replace: 'http://', 'webcal://' }}">Subscribe to the meeting calendar</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">New books feed (for RSS readers)</a></li>
         {% for s in site.club.social %}<li><a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a></li>{% endfor %}
-        <li><a href="mailto:{{ site.club.email }}">{{ site.club.email }}</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}">Write to us</a></li>
+        {%- if site.club.email %}
+        <li><a href="mailto:{{ site.club.email }}">Email us</a></li>
+        {%- endif %}
       </ul>
     </section>
   </div>

@@ -707,6 +707,12 @@
   .form :is(input, textarea):user-invalid { border-color: #c0504d; }
   .form textarea { field-sizing: content; min-block-size: 8rem; resize: vertical; }
   .form .btn { justify-self: start; }
+  .form .btn[disabled] { opacity: .6; cursor: progress; }
+  .form-status { font-size: .95rem; font-weight: 500; }
+  .form-status:empty { display: none; }
+  .form-status.ok { color: var(--accent); }
+  .form-status.error { color: #c0504d; }
+  .form-hint { font-size: var(--step--1); color: var(--muted); }
 
   /* ---- details / FAQ ---- */
   details {
@@ -828,8 +834,7 @@
 
   @media (width < 52rem) {
     .hero-inner { grid-template-columns: 1fr; }
-    .hero-medallion { order: -1; inline-size: min(70%, 20rem); margin-block-end: -5rem; }
-    .hero-panel { padding-block-start: 5.5rem; }
+    .hero-medallion { order: -1; inline-size: min(62%, 17rem); }
     .hero::before { inline-size: 22px; background-size: 22px 22px; }
   }
 
@@ -934,12 +939,16 @@
   /* ======== generic page hero ======== */
   .page-hero {
     position: relative;
-    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.25rem, 5vw, 4.5rem);
     background:
       radial-gradient(ellipse at 85% 20%, color-mix(in oklab, var(--turq) 18%, transparent), transparent 55%),
       var(--surface-2);
-    border-block-end: 1px solid var(--line);
     overflow: clip;
+    /* Fade the whole banner (tint, lattice, rosette) into the page. The
+       bottom padding is taller than the fade, so text is never dimmed. */
+    --hero-fade: 3rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
   }
   .page-hero::before {                 /* faint hex lattice */
     content: "";
@@ -1323,7 +1332,7 @@
   @media print {
     .site-header, .site-footer, .reading-progress, .pager, .actions, .hero-medallion, .gallery, .filters { display: none !important; }
     html { background: #fff; color: #000; font-size: 11pt; }
-    .session-hero, .page-hero { background: none; border: 0; padding: 0; }
+    .session-hero, .page-hero { background: none; border: 0; padding: 0; mask-image: none; -webkit-mask-image: none; }
     .session-hero::before, .page-hero::before, .page-hero::after { display: none; }
     .session-head { grid-template-columns: 8rem 1fr; }
     .session-body { grid-template-columns: 1fr; }

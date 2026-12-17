@@ -16,24 +16,27 @@ layout: default
 <div class="wrap band contact-grid">
   <section class="card">
     <h2>Write to us</h2>
-    {%- if site.club.form_endpoint != "" and site.club.form_endpoint %}
-    <form class="form" action="{{ site.club.form_endpoint }}" method="POST">
-    {%- else %}
-    <form class="form" action="mailto:{{ site.club.email }}" method="POST" enctype="text/plain">
-    {%- endif %}
+    {%- if site.club.form_endpoint and site.club.form_endpoint != "" %}
+    <form class="form" action="{{ site.club.form_endpoint }}" method="POST" data-ajax data-success="Thank you — your message is on its way. We'll reply by email soon.">
+      <input type="hidden" name="_subject" value="Message from the Kingston Book Club website">
       <label>Your name <input name="name" autocomplete="name" required></label>
       <label>Email <input type="email" name="email" autocomplete="email" required></label>
       <label>I'd like to…
         <select name="topic">
           <option>Join a meeting</option>
-          <option>Suggest a book</option>
           <option>Host a session</option>
           <option>Something else</option>
         </select>
       </label>
       <label>Message <textarea name="message" rows="6" required placeholder="Write in English or فارسی"></textarea></label>
+      {% include form-extras.html %}
       <button class="btn primary" type="submit">Send message</button>
+      <p class="form-hint">Want to propose a book? Use the <a href="{{ '/suggest/' | relative_url }}">book suggestion form</a>.</p>
     </form>
+    <script src="{{ '/assets/js/form.js' | relative_url }}" defer></script>
+    {%- else %}
+    <p>Our contact form is being set up. In the meantime, you can reach us through our Telegram group — see "Elsewhere".</p>
+    {%- endif %}
   </section>
 
   <aside class="contact-side">
@@ -47,10 +50,12 @@ layout: default
     <section class="card">
       <h2>Elsewhere</h2>
       <ul class="link-list">
-        <li><a href="mailto:{{ site.club.email }}">{{ site.club.email }}</a></li>
         {% for s in site.club.social %}<li><a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a></li>{% endfor %}
-        <li><a href="https://github.com/{{ site.club.repo }}/issues/new?template=suggest-book.yml">Suggest a book (GitHub)</a></li>
-        <li><a href="{{ '/calendar.ics' | relative_url }}">Subscribe to our calendar</a></li>
+        {%- if site.club.email %}
+        <li><a href="mailto:{{ site.club.email }}">Email us</a></li>
+        {%- endif %}
+        <li><a href="{{ '/suggest/' | relative_url }}">Suggest a book</a></li>
+        <li><a href="{{ '/calendar.ics' | absolute_url | replace: 'https://', 'webcal://' | replace: 'http://', 'webcal://' }}">Subscribe to our calendar</a></li>
       </ul>
     </section>
   </aside>

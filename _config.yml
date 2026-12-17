@@ -21,6 +21,7 @@ author: Kingston Book Club
 # Club details used across the site (footer, contact page, calendar invites)
 club:
   city: Kingston, Ontario
+  # Shown only as an "Email us" link, never as plain text.
   email: kingston.bookclub20@gmail.com
   meeting_place: Queen's University — Walter Light Hall
   meeting_address: 19 Union St, Kingston, ON K7L 3N9
@@ -29,14 +30,18 @@ club:
   meeting_duration_minutes: 120
   founded: 2023
   copyright_year: 2027
-  # Contact form backend (no JavaScript needed). Create a free form at
-  # https://formspree.io and paste its endpoint here, or leave empty to
-  # fall back to a mailto: link.
-  form_endpoint: ""
-  # "Suggest a book" opens a GitHub issue form in this repository.
-  repo: Kingston-BookClub/kingston-bookclub.github.io
+  # Contact + "Suggest a book" forms are sent by Formspree (https://formspree.io).
+  # Paste the form's endpoint here (https://formspree.io/f/xxxxxxxx).
+  # Leave empty to hide the forms.
+  form_endpoint: "https://formspree.io/f/maejbrrw"
   social:
     - { name: Telegram group, url: "https://t.me/+dpXzYJMBV9cwNTYx" }
+
+# Visitor statistics: GoatCounter, no cookies, no personal data. Sign up at
+# https://www.goatcounter.com, then put your site code below (the "xyz" in
+# https://xyz.goatcounter.com). Empty = off. Only loads on the live site.
+analytics:
+  goatcounter: ""
 
 # ---------------------------------------------------------------------------
 #  Collections — every book / meeting is one Markdown file in _sessions/

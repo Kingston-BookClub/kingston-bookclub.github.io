@@ -18,7 +18,7 @@ en:
   quotes: Favourite passages
   questions: Discussion questions
   add_calendar: Add to Google Calendar
-  download_ics: Download .ics
+  download_ics: Subscribe to all meetings
   previous: Previous
   next: Next
   back: All books
@@ -43,7 +43,7 @@ fa:
   quotes: بریده‌هایی از کتاب
   questions: پرسش‌هایی برای گفتگو
   add_calendar: افزودن به تقویم گوگل
-  download_ics: دریافت فایل تقویم
+  download_ics: اشتراک در تقویم همه‌ی جلسه‌ها
   previous: قبلی
   next: بعدی
   back: همه‌ی کتاب‌ها

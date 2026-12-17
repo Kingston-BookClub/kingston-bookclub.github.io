@@ -1,0 +1,5 @@
+{%- comment -%} Google Calendar "add event" URL. Params: s (session), place (optional). {%- endcomment -%}
+{%- assign g_start = include.s.date | date: '%s' | plus: 0 -%}
+{%- assign g_end = site.club.meeting_duration_minutes | default: 120 | times: 60 | plus: g_start -%}
+{%- assign g_place = include.place | default: include.s.location | default: site.club.meeting_place -%}
+https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ site.title | append: ': ' | append: include.s.title | url_encode }}&amp;dates={{ g_start | date: '%Y%m%dT%H%M%S' }}/{{ g_end | date: '%Y%m%dT%H%M%S' }}&amp;ctz={{ site.timezone }}&amp;location={{ g_place | url_encode }}&amp;details={{ include.s.url | absolute_url | url_encode }}

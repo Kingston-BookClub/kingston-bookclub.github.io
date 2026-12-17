@@ -13,8 +13,9 @@ layout: default
     <p class="hero-fa" lang="fa">{{ page.title_fa }}</p>
     <p class="lede">{{ page.lede }}</p>
     <div class="actions">
-      <a class="btn primary" href="{{ '/calendar.ics' | relative_url }}">Subscribe to the calendar</a>
-      <a class="btn ghost" href="{{ '/contact/' | relative_url }}">Suggest a book</a>
+      <a class="btn primary" href="{{ '/calendar.ics' | absolute_url | replace: 'https://', 'webcal://' | replace: 'http://', 'webcal://' }}">Subscribe to the calendar</a>
+      <a class="btn ghost" href="{{ '/calendar.ics' | relative_url }}" download>Download .ics</a>
+      <a class="btn ghost" href="{{ '/suggest/' | relative_url }}">Suggest a book</a>
     </div>
   </div>
 </header>
@@ -27,7 +28,7 @@ layout: default
       {%- assign ts = s.date | date: '%s' | plus: 0 -%}
       {%- if ts >= now -%}{%- assign any = true -%}{% include timeline-item.html s=s upcoming=true %}{%- endif -%}
     {%- endfor -%}
-    {%- unless any %}<li class="timeline-empty">The next book is being chosen — <a href="{{ '/contact/' | relative_url }}">tell us your pick</a>.</li>{% endunless -%}
+    {%- unless any %}<li class="timeline-empty">The next book is being chosen — <a href="{{ '/suggest/' | relative_url }}">tell us your pick</a>.</li>{% endunless -%}
   </ol>
 
   {%- assign reversed = sorted | reverse -%}
