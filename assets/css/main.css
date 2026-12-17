@@ -939,16 +939,12 @@
   /* ======== generic page hero ======== */
   .page-hero {
     position: relative;
-    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.25rem, 5vw, 4.5rem);
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
     background:
       radial-gradient(ellipse at 85% 20%, color-mix(in oklab, var(--turq) 18%, transparent), transparent 55%),
       var(--surface-2);
+    border-block-end: 1px solid var(--line);
     overflow: clip;
-    /* Fade the whole banner (tint, lattice, rosette) into the page. The
-       bottom padding is taller than the fade, so text is never dimmed. */
-    --hero-fade: 3rem;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
   }
   .page-hero::before {                 /* faint hex lattice */
     content: "";
@@ -1332,7 +1328,7 @@
   @media print {
     .site-header, .site-footer, .reading-progress, .pager, .actions, .hero-medallion, .gallery, .filters { display: none !important; }
     html { background: #fff; color: #000; font-size: 11pt; }
-    .session-hero, .page-hero { background: none; border: 0; padding: 0; mask-image: none; -webkit-mask-image: none; }
+    .session-hero, .page-hero { background: none; border: 0; padding: 0; }
     .session-hero::before, .page-hero::before, .page-hero::after { display: none; }
     .session-head { grid-template-columns: 8rem 1fr; }
     .session-body { grid-template-columns: 1fr; }
