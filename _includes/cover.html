@@ -4,13 +4,22 @@
   Params: s (session), size ("" | "large")
 {%- endcomment -%}
 {%- assign s = include.s -%}
-{%- assign variant = s.title | size | modulo: 4 -%}
+{%- comment -%} Colour comes from the book's shelf (see _data/shelves.yml), not from chance. {%- endcomment -%}
+{%- assign shelf = s.shelf -%}
+{%- unless shelf -%}
+  {%- for rule in site.data.shelves -%}
+    {%- unless shelf -%}
+      {%- for g in s.genre -%}{%- if rule.genres contains g -%}{%- assign shelf = rule.shelf -%}{%- endif -%}{%- endfor -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endunless -%}
+{%- assign shelf = shelf | default: 'fiction' -%}
 <div class="book-cover {{ include.size }}" style="view-transition-name: cover-{{ s.slug }}">
   {%- if s.image -%}
     {%- if s.image contains '://' -%}{%- assign src = s.image -%}{%- else -%}{%- assign src = s.image | relative_url -%}{%- endif -%}
     <img src="{{ src }}" alt="Cover of {{ s.title | escape }}" loading="lazy" decoding="async">
   {%- else -%}
-    <div class="cover-art v{{ variant }}"{% if s.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
+    <div class="cover-art shelf-{{ shelf }}"{% if s.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
       <span class="cover-star" aria-hidden="true"></span>
       <span class="cover-title">{{ s.title }}</span>
       {%- if s.book_author %}<span class="cover-author">{{ s.book_author }}</span>{% endif -%}

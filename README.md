@@ -52,6 +52,7 @@ The site works out each session's status from its date:
 | `pages`, `published`, `host`, `location`, `rating` (0–5) | optional facts |
 | `summary` | one or two sentences, shown on cards and in the page header |
 | `image` | optional cover image |
+| `shelf` | optional cover colour override (`fiction`, `mind`, `culture`, `practical`, `history`, `ideas`); normally derived from `genre` via `_data/shelves.yml` |
 | `resources` | list of `title`, `url`, `type`, `note` |
 | `quotes` | list of `text`, `page` |
 | `questions` | discussion questions |

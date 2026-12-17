@@ -1,0 +1,19 @@
+# Cover colour for each book, by "shelf". A session takes the shelf of the first
+# rule (top to bottom) that lists one of its genres, so every part of a series
+# (same genres) always gets the same colour. To override one book, set
+# `shelf: <name>` in its front matter. Colours live in assets/css/main.css
+# (.cover-art.shelf-<name>).
+- shelf: practical      # brown: workshops, technology, money
+  genres: [Workshop, Technology, Finance]
+- shelf: fiction        # deep green: novels, plays, stories
+  genres: [Fiction, Drama, Short Stories, Satire]
+- shelf: mind           # turquoise: psychology and self-help
+  genres: [Psychology, Self-help]
+- shelf: culture        # cream: culture and social evenings
+  genres: [Culture, Social]
+- shelf: history        # lapis blue: history and politics
+  genres: [History, Politics, Adventure]
+- shelf: ideas          # plum: philosophy and society
+  genres: [Philosophy, Society, Essays]
+- shelf: practical      # fallback for the rest
+  genres: [Science, Economics, Non-fiction]

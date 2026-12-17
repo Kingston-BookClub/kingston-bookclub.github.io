@@ -118,9 +118,11 @@ layout: default
   </section>
   {% endif %}
 
-  <nav class="wrap pager" aria-label="More books">
-    {% if prev %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span class="muted">{{ t.previous }}</span><strong>{{ prev.title }}</strong></a>{% else %}<span></span>{% endif %}
-    <a class="pager-all" href="{{ '/books/' | relative_url }}">{{ t.back }}</a>
-    {% if next %}<a class="pager-next" href="{{ next.url | relative_url }}"><span class="muted">{{ t.next }}</span><strong>{{ next.title }}</strong></a>{% else %}<span></span>{% endif %}
+  {%- comment -%} Same layout and English labels on every page, Farsi or not: Previous on the left, Next on the right. {%- endcomment -%}
+  {%- assign en = site.data.i18n.en -%}
+  <nav class="wrap pager" aria-label="More books" lang="en" dir="ltr">
+    {% if prev %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span class="muted">{{ en.previous }}</span><strong><bdi lang="{{ prev.lang }}">{{ prev.title }}</bdi></strong></a>{% else %}<span></span>{% endif %}
+    <a class="pager-all" href="{{ '/books/' | relative_url }}">{{ en.back }}</a>
+    {% if next %}<a class="pager-next" href="{{ next.url | relative_url }}"><span class="muted">{{ en.next }}</span><strong><bdi lang="{{ next.lang }}">{{ next.title }}</bdi></strong></a>{% else %}<span></span>{% endif %}
   </nav>
 </article>
