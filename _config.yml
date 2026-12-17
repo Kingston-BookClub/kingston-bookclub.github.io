@@ -9,10 +9,10 @@ description: >-
   monthly to read, discuss and share books, poetry and ideas.
 lang: en
 
-# For a user/organisation site (e.g. https://kingstonbookcircle.github.io)
+# For a user/organisation site (e.g. https://kingston-bookclub.github.io)
 # keep baseurl empty. For a project site (https://user.github.io/bookclub)
 # set baseurl: /bookclub
-url: https://bookclub.github.io
+url: https://kingston-bookclub.github.io
 baseurl: ""
 
 timezone: America/Toronto
@@ -33,7 +33,7 @@ club:
   # fall back to a mailto: link.
   form_endpoint: ""
   # "Suggest a book" opens a GitHub issue form in this repository.
-  repo: your-github-user/bookclub.github.io   # TODO: replace
+  repo: Kingston-BookClub/kingston-bookclub.github.io
   social:
     - { name: Instagram, url: "https://instagram.com/" }
     - { name: Telegram,  url: "https://t.me/" }
