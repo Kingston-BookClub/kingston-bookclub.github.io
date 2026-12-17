@@ -821,7 +821,7 @@
   .hero-panel .lede { margin-block-start: 1rem; }
   .hero-medallion {
     justify-self: center;
-    inline-size: min(100%, 32rem);
+    inline-size: min(100%, 25rem);
     filter: drop-shadow(0 30px 40px rgb(4 40 34 / .45));
   }
   .hero-medallion { display: grid; }
