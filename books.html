@@ -1,0 +1,48 @@
+---
+title: The Library
+title_fa: کتابخانه
+lede: Every book we have read together, with notes, quotes, resources and photos from the evening.
+layout: default
+permalink: /books/
+---
+{%- assign sorted = site.sessions | sort: 'date' | reverse -%}
+{%- assign all_genres = site.sessions | map: 'genre' | join: '|' | split: '|' | uniq | sort -%}
+{%- assign langs = site.sessions | map: 'lang' | uniq -%}
+
+<header class="page-hero">
+  <div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="hero-fa" lang="fa" dir="rtl">{{ page.title_fa }}</p>
+    <p class="lede">{{ page.lede }}</p>
+  </div>
+</header>
+
+{%- comment -%} CSS-only filtering: one rule per filter value, generated at build time. {%- endcomment -%}
+<style>
+{%- for l in langs %}
+.library:has(#lang-{{ l }}:checked) .book-card:not([data-lang="{{ l }}"]) { display: none; }
+{%- endfor %}
+{%- for g in all_genres %}{% assign gs = g | slugify %}
+.library:has(#genre-{{ gs }}:checked) .book-card:not([data-genres~="{{ gs }}"]) { display: none; }
+{%- endfor %}
+</style>
+
+<div class="wrap library band">
+  <div class="filters" role="group" aria-label="Filter books">
+    <fieldset>
+      <legend>Language</legend>
+      <input type="radio" name="lang" id="lang-all" checked><label for="lang-all">All</label>
+      {% for l in langs %}<input type="radio" name="lang" id="lang-{{ l }}"><label for="lang-{{ l }}">{{ site.data.i18n.languages[l] }}</label>{% endfor %}
+    </fieldset>
+    <fieldset>
+      <legend>Genre</legend>
+      <input type="radio" name="genre" id="genre-all" checked><label for="genre-all">All</label>
+      {% for g in all_genres %}{% assign gs = g | slugify %}<input type="radio" name="genre" id="genre-{{ gs }}"><label for="genre-{{ gs }}">{{ g }}</label>{% endfor %}
+    </fieldset>
+  </div>
+
+  <p class="muted count">{{ site.sessions | size }} sessions so far</p>
+  <div class="book-grid">
+    {% for s in sorted %}{% include book-card.html s=s %}{% endfor %}
+  </div>
+</div>

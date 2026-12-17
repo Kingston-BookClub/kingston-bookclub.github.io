@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="tile-border" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <section class="footer-about">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img class="brand-mark" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="40" height="40">
+        <span class="brand-text"><span class="brand-en">{{ site.title }}</span>
+        <span class="brand-fa" lang="fa" dir="rtl">{{ site.title_fa }}</span></span>
+      </a>
+      <p>{{ site.description }}</p>
+    </section>
+    <section>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        {% for item in site.data.navigation %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>We meet</h2>
+      <p>{{ site.club.meeting_rhythm }}<br>{{ site.club.meeting_place }}<br><span class="muted">{{ site.club.meeting_address }}</span></p>
+    </section>
+    <section>
+      <h2>Stay in touch</h2>
+      <ul class="footer-links">
+        <li><a href="{{ '/calendar.ics' | relative_url }}">Meeting calendar (.ics)</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">New books feed (RSS)</a></li>
+        {% for s in site.club.social %}<li><a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a></li>{% endfor %}
+        <li><a href="mailto:{{ site.club.email }}">{{ site.club.email }}</a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {{ site.time | date: '%Y' }} {{ site.title }} · {{ site.club.city }}</p>
+    <p lang="fa" dir="rtl">با عشق به کتاب، در کنار دریاچه‌ی انتاریو</p>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>

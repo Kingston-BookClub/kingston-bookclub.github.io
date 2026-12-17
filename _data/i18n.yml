@@ -1,0 +1,55 @@
+# Labels used on session pages. A session with `lang: fa` gets the Farsi
+# labels, right-to-left layout and the Farsi font automatically.
+en:
+  dir: ltr
+  session: Session
+  by: by
+  date: Date
+  time: Time
+  place: Place
+  host: Host
+  pages: Pages
+  published: Published
+  genre: Genre
+  rating: Club rating
+  upcoming: Upcoming
+  resources: Resources
+  gallery: Photos
+  quotes: Favourite passages
+  questions: Discussion questions
+  add_calendar: Add to Google Calendar
+  download_ics: Download .ics
+  previous: Previous
+  next: Next
+  back: All books
+  translator: Translator
+  read_in: Read in
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+fa:
+  dir: rtl
+  session: جلسه‌ی
+  by: نوشته‌ی
+  date: تاریخ
+  time: ساعت
+  place: مکان
+  host: میزبان
+  pages: تعداد صفحات
+  published: سال انتشار
+  genre: موضوع
+  rating: امتیاز حلقه
+  upcoming: جلسه‌ی پیش رو
+  resources: منابع
+  gallery: عکس‌ها
+  quotes: بریده‌هایی از کتاب
+  questions: پرسش‌هایی برای گفتگو
+  add_calendar: افزودن به تقویم گوگل
+  download_ics: دریافت فایل تقویم
+  previous: قبلی
+  next: بعدی
+  back: همه‌ی کتاب‌ها
+  translator: مترجم
+  read_in: خوانده‌شده به زبان
+  months: [ژانویه, فوریه, مارس, آوریل, مه, ژوئن, ژوئیه, اوت, سپتامبر, اکتبر, نوامبر, دسامبر]
+languages:
+  en: English
+  fa: فارسی

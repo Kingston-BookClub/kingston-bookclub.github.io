@@ -1,0 +1,7 @@
+{%- assign s = include.s -%}
+<li class="timeline-item reveal{% if include.upcoming %} is-upcoming{% endif %}"{% if s.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
+  <time datetime="{{ s.date | date_to_xmlschema }}">{% include date.html d=s.date lang=s.lang %}</time>
+  <a href="{{ s.url | relative_url }}"><strong>{{ s.title }}</strong></a>
+  {% if s.book_author %}<span class="muted">{{ s.book_author }}</span>{% endif %}
+  {% if s.host %}<span class="tag">{{ site.data.i18n[s.lang].host | default: 'Host' }}: {{ s.host }}</span>{% endif %}
+</li>

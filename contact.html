@@ -1,0 +1,57 @@
+---
+title: Contact & join
+title_fa: تماس با ما
+lede: Want to join a meeting, suggest a book or say hello? We'd love to hear from you.
+permalink: /contact/
+layout: default
+---
+<header class="page-hero">
+  <div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="hero-fa" lang="fa" dir="rtl">{{ page.title_fa }}</p>
+    <p class="lede">{{ page.lede }}</p>
+  </div>
+</header>
+
+<div class="wrap band contact-grid">
+  <section class="card">
+    <h2>Write to us</h2>
+    {%- if site.club.form_endpoint != "" and site.club.form_endpoint %}
+    <form class="form" action="{{ site.club.form_endpoint }}" method="POST">
+    {%- else %}
+    <form class="form" action="mailto:{{ site.club.email }}" method="POST" enctype="text/plain">
+    {%- endif %}
+      <label>Your name <input name="name" autocomplete="name" required></label>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>I'd like to…
+        <select name="topic">
+          <option>Join a meeting</option>
+          <option>Suggest a book</option>
+          <option>Host a session</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message <textarea name="message" rows="6" required placeholder="Write in English or فارسی"></textarea></label>
+      <button class="btn primary" type="submit">Send message</button>
+    </form>
+  </section>
+
+  <aside class="contact-side">
+    <section class="card">
+      <h2>Where we meet</h2>
+      <p><strong>{{ site.club.meeting_place }}</strong><br>{{ site.club.meeting_address }}<br><span class="muted">{{ site.club.meeting_rhythm }}</span></p>
+      {% if site.club.meeting_map %}
+      <iframe class="map" title="Map of our meeting place" src="{{ site.club.meeting_map }}" loading="lazy"></iframe>
+      {% endif %}
+    </section>
+    <section class="card">
+      <h2>Elsewhere</h2>
+      <ul class="link-list">
+        <li><a href="mailto:{{ site.club.email }}">{{ site.club.email }}</a></li>
+        {% for s in site.club.social %}<li><a href="{{ s.url }}" rel="me noopener">{{ s.name }}</a></li>{% endfor %}
+        <li><a href="https://github.com/{{ site.club.repo }}/issues/new?template=suggest-book.yml">Suggest a book (GitHub)</a></li>
+        <li><a href="{{ '/calendar.ics' | relative_url }}">Subscribe to our calendar</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>

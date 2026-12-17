@@ -1,0 +1,26 @@
+/* Loaded only when `iransans: true` is set in _config.yml.
+   IRANSans is a commercial font (https://fontiran.com) — put your licensed
+   web font files in assets/fonts/ with the names below.
+   unicode-range limits it to Persian/Arabic script, so English text keeps
+   using Literata / Cormorant. */
+@font-face {
+  font-family: "IRANSans";
+  src: url("../fonts/IRANSansWeb.woff2") format("woff2"), url("../fonts/IRANSansWeb.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IRANSans";
+  src: url("../fonts/IRANSansWeb_Medium.woff2") format("woff2"), url("../fonts/IRANSansWeb_Medium.woff") format("woff");
+  font-weight: 500 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IRANSans";
+  src: url("../fonts/IRANSansWeb_Bold.woff2") format("woff2"), url("../fonts/IRANSansWeb_Bold.woff") format("woff");
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}

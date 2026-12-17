@@ -1,0 +1,11 @@
+{%- comment -%} Localised date. Params: d (date), lang ("en" | "fa"), style ("full" | "month") {%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] | default: site.data.i18n.en -%}
+{%- assign mi = include.d | date: '%-m' | minus: 1 -%}
+{%- assign month = t.months[mi] -%}
+{%- if include.lang == 'fa' -%}
+  {%- if include.style == 'month' -%}{%- capture out -%}{{ month }} {{ include.d | date: '%Y' }}{%- endcapture -%}
+  {%- else -%}{%- capture out -%}{{ include.d | date: '%-d' }} {{ month }} {{ include.d | date: '%Y' }}{%- endcapture -%}{%- endif -%}
+  {{- out | replace: '0','۰' | replace: '1','۱' | replace: '2','۲' | replace: '3','۳' | replace: '4','۴' | replace: '5','۵' | replace: '6','۶' | replace: '7','۷' | replace: '8','۸' | replace: '9','۹' -}}
+{%- else -%}
+  {%- if include.style == 'month' -%}{{ month }} {{ include.d | date: '%Y' }}{%- else -%}{{ month }} {{ include.d | date: '%-d, %Y' }}{%- endif -%}
+{%- endif -%}

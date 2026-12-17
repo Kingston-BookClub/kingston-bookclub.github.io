@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img class="brand-mark" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-en">{{ site.title }}</span>
+        <span class="brand-fa" lang="fa" dir="rtl">{{ site.title_fa }}</span>
+      </span>
+    </a>
+    <nav class="nav-desktop" aria-label="Main">{% include nav-links.html %}</nav>
+    <button class="menu-button" popovertarget="mobile-menu" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="nav-mobile" popover aria-label="Main">
+    <button class="menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">×</button>
+    <img class="menu-rosette" src="{{ '/assets/img/rosette.svg' | relative_url }}" alt="">
+    {% include nav-links.html %}
+  </nav>
+</header>

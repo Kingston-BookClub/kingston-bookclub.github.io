@@ -1,0 +1,126 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign sorted = site.sessions | sort: 'date' -%}
+{%- for s in sorted -%}
+  {%- if s.url == page.url -%}
+    {%- assign number = forloop.index -%}
+    {%- assign prev_i = forloop.index0 | minus: 1 -%}
+    {%- assign next_i = forloop.index0 | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if prev_i >= 0 -%}{%- assign prev = sorted[prev_i] -%}{%- endif -%}
+{%- assign next = sorted[next_i] -%}
+{%- assign now = site.time | date: '%s' | plus: 0 | minus: 21600 -%}
+{%- assign start = page.date | date: '%s' | plus: 0 -%}
+{%- assign duration = site.club.meeting_duration_minutes | default: 120 | times: 60 -%}
+{%- assign end = start | plus: duration -%}
+{%- if start >= now -%}{%- assign upcoming = true -%}{%- endif -%}
+{%- assign place = page.location | default: site.club.meeting_place -%}
+{%- capture num -%}{% include num.html n=number lang=page.lang %}{%- endcapture -%}
+
+<div class="reading-progress" aria-hidden="true"></div>
+<article class="session" lang="{{ page.lang }}" dir="{{ t.dir }}">
+  <header class="session-hero">
+    <div class="wrap session-head">
+      <div class="session-cover">{% include cover.html s=page size="large" %}</div>
+      <div class="session-intro">
+        <p class="eyebrow">{{ t.session }} {{ num }}{% if upcoming %} · <span class="badge">{{ t.upcoming }}</span>{% endif %}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.title_alt %}<p class="title-alt"><bdi>{{ page.title_alt }}</bdi></p>{% endif %}
+        {% if page.book_author %}<p class="byline">{{ t.by }} <strong>{{ page.book_author }}</strong>{% if page.translator %} · {{ t.translator }}: {{ page.translator }}{% endif %}</p>{% endif %}
+        {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+        {% if page.rating %}
+          <p class="rating-row"><span class="rating" style="--r: {{ page.rating }}" role="img" aria-label="{{ t.rating }}: {{ page.rating }} / 5"></span>
+          <span class="muted">{{ t.rating }}</span></p>
+        {% endif %}
+        <dl class="facts">
+          <div><dt>{{ t.date }}</dt><dd><time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html d=page.date lang=page.lang %}</time></dd></div>
+          <div><dt>{{ t.time }}</dt><dd>{% if page.lang == 'fa' %}{% capture hm %}{{ page.date | date: '%H:%M' }}{% endcapture %}{% include num.html n=hm lang='fa' %}{% else %}{{ page.date | date: '%-I:%M %p' }}{% endif %}</dd></div>
+          <div><dt>{{ t.place }}</dt><dd>{{ place }}</dd></div>
+          {% if page.host %}<div><dt>{{ t.host }}</dt><dd>{{ page.host }}</dd></div>{% endif %}
+          {% if page.pages %}<div><dt>{{ t.pages }}</dt><dd>{% include num.html n=page.pages lang=page.lang %}</dd></div>{% endif %}
+          {% if page.published %}<div><dt>{{ t.published }}</dt><dd>{{ page.published }}</dd></div>{% endif %}
+          {% if page.genre %}<div><dt>{{ t.genre }}</dt><dd>{{ page.genre | join: ' · ' }}</dd></div>{% endif %}
+        </dl>
+        {% if upcoming %}
+        <div class="actions">
+          <a class="btn primary" rel="noopener" target="_blank"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ site.title | append: ': ' | append: page.title | url_encode }}&amp;dates={{ start | date: '%Y%m%dT%H%M%S' }}/{{ end | date: '%Y%m%dT%H%M%S' }}&amp;ctz={{ site.timezone }}&amp;location={{ place | url_encode }}&amp;details={{ page.url | absolute_url | url_encode }}">{{ t.add_calendar }}</a>
+          <a class="btn ghost" href="{{ '/calendar.ics' | relative_url }}">{{ t.download_ics }}</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap session-body{% unless page.resources %} single{% endunless %}">
+    <div class="prose">
+      {{ content }}
+    </div>
+    {% if page.resources %}
+    <aside class="side">
+      <section class="card resources">
+        <h2>{{ t.resources }}</h2>
+        <ul>
+          {% for r in page.resources %}
+          <li><a href="{% if r.url contains '://' %}{{ r.url }}{% else %}{{ r.url | relative_url }}{% endif %}" rel="noopener">{{ r.title }}</a>
+            {% if r.type %}<span class="tag">{{ r.type }}</span>{% endif %}
+            {% if r.note %}<p class="muted">{{ r.note }}</p>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </aside>
+    {% endif %}
+  </div>
+
+  {% if page.quotes %}
+  <section class="wrap band quotes">
+    <h2 class="section-title"><span>{{ t.quotes }}</span></h2>
+    <div class="quote-grid">
+      {% for q in page.quotes %}
+      <figure class="quote"><blockquote><p>{{ q.text }}</p></blockquote>{% if q.page %}<figcaption>— p. {{ q.page }}</figcaption>{% endif %}</figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.questions %}
+  <section class="wrap band">
+    <h2 class="section-title"><span>{{ t.questions }}</span></h2>
+    <ol class="questions">
+      {% for q in page.questions %}<li><span>{{ q | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if page.gallery %}
+  <section class="wrap band">
+    <h2 class="section-title"><span>{{ t.gallery }}</span></h2>
+    <ul class="gallery">
+      {% for ph in page.gallery %}
+        {%- if ph.src contains '/' -%}{%- assign src = ph.src | relative_url -%}{%- else -%}{%- capture src -%}{{ '/assets/sessions/' | append: page.slug | append: '/' | append: ph.src | relative_url }}{%- endcapture -%}{%- endif -%}
+      <li>
+        <button class="thumb" popovertarget="photo-{{ forloop.index }}" aria-label="Enlarge photo: {{ ph.caption | default: page.title | escape }}">
+          <img src="{{ src }}" alt="{{ ph.caption | escape }}" loading="lazy" decoding="async">
+        </button>
+        <div class="lightbox" id="photo-{{ forloop.index }}" popover>
+          <figure>
+            <img src="{{ src }}" alt="{{ ph.caption | escape }}" loading="lazy">
+            {% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}
+          </figure>
+          <button class="lightbox-close" popovertarget="photo-{{ forloop.index }}" popovertargetaction="hide" aria-label="Close">×</button>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="wrap pager" aria-label="More books">
+    {% if prev %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><span class="muted">{{ t.previous }}</span><strong>{{ prev.title }}</strong></a>{% else %}<span></span>{% endif %}
+    <a class="pager-all" href="{{ '/books/' | relative_url }}">{{ t.back }}</a>
+    {% if next %}<a class="pager-next" href="{{ next.url | relative_url }}"><span class="muted">{{ t.next }}</span><strong>{{ next.title }}</strong></a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>

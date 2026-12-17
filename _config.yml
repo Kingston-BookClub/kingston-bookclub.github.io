@@ -1,0 +1,96 @@
+# ---------------------------------------------------------------------------
+#  Site settings — edit these first
+# ---------------------------------------------------------------------------
+title: Kingston Book Circle
+title_fa: حلقه‌ی کتاب‌خوانی کینگستون
+tagline: Reading together by the lake, one book at a time.
+description: >-
+  A bilingual (English · فارسی) book club in Kingston, Ontario. We meet
+  monthly to read, discuss and share books, poetry and ideas.
+lang: en
+
+# For a user/organisation site (e.g. https://kingstonbookcircle.github.io)
+# keep baseurl empty. For a project site (https://user.github.io/bookclub)
+# set baseurl: /bookclub
+url: https://bookclub.github.io
+baseurl: ""
+
+timezone: America/Toronto
+author: Kingston Book Circle
+
+# Club details used across the site (footer, contact page, calendar invites)
+club:
+  city: Kingston, Ontario
+  email: hello@example.com           # TODO: replace
+  meeting_place: Kingston Frontenac Public Library — Central Branch
+  meeting_address: 130 Johnson St, Kingston, ON K7L 1X8
+  meeting_map: https://www.openstreetmap.org/export/embed.html?bbox=-76.4900%2C44.2290%2C-76.4770%2C44.2350&layer=mapnik&marker=44.2321%2C-76.4835
+  meeting_rhythm: Third Saturday of every month, 6–8 pm
+  meeting_duration_minutes: 120
+  founded: 2023
+  # Contact form backend (no JavaScript needed). Create a free form at
+  # https://formspree.io and paste its endpoint here, or leave empty to
+  # fall back to a mailto: link.
+  form_endpoint: ""
+  # "Suggest a book" opens a GitHub issue form in this repository.
+  repo: your-github-user/bookclub.github.io   # TODO: replace
+  social:
+    - { name: Instagram, url: "https://instagram.com/" }
+    - { name: Telegram,  url: "https://t.me/" }
+    - { name: Goodreads, url: "https://www.goodreads.com/" }
+
+# ---------------------------------------------------------------------------
+#  Collections — every book / meeting is one Markdown file in _sessions/
+# ---------------------------------------------------------------------------
+collections:
+  sessions:
+    output: true
+    permalink: /books/:title/
+
+defaults:
+  - scope: { path: "", type: sessions }
+    values:
+      layout: session
+      lang: en
+  - scope: { path: "" }
+    values:
+      layout: page
+
+# ---------------------------------------------------------------------------
+#  Build — everything below works on plain GitHub Pages (no Actions needed)
+# ---------------------------------------------------------------------------
+# Build pages for meetings dated in the future (upcoming sessions)
+future: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter_opts:
+    disable: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: /feed/news.xml
+  collections:
+    sessions:
+      path: /feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _tools
+  - _templates
+  - assets/fonts/README.md
+  - vendor
+  - .jekyll-cache
+
+# Persian font: false = Vazirmatn (free). true = IRANSans (add the licensed
+# files to assets/fonts/ first — see assets/fonts/README.md).
+iransans: false

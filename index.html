@@ -1,0 +1,111 @@
+---
+layout: default
+title: Home
+---
+{%- assign now = site.time | date: '%s' | plus: 0 | minus: 21600 -%}
+{%- assign sorted = site.sessions | sort: 'date' -%}
+{%- assign next = nil -%}
+{%- assign past_count = 0 -%}{%- assign total_pages = 0 -%}
+{%- for s in sorted -%}
+  {%- assign ts = s.date | date: '%s' | plus: 0 -%}
+  {%- if ts >= now -%}
+    {%- unless next -%}{%- assign next = s -%}{%- endunless -%}
+  {%- else -%}
+    {%- assign past_count = past_count | plus: 1 -%}
+    {%- if s.pages -%}{%- assign total_pages = total_pages | plus: s.pages -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign languages = site.sessions | map: 'lang' | uniq | size -%}
+{%- assign years = site.time | date: '%Y' | minus: site.club.founded -%}
+{%- assign quote = site.data.quotes | sample -%}
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-panel">
+      <p class="eyebrow">{{ site.club.city }} · Since {{ site.club.founded }}</p>
+      <h1>{{ site.title }}</h1>
+      <p class="hero-fa" lang="fa" dir="rtl">{{ site.title_fa }}</p>
+      <p class="lede">{{ site.tagline }} We read in English and فارسی, and everyone is welcome at the table.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ '/books/' | relative_url }}">Explore the library</a>
+        {% if next %}<a class="btn ghost" href="#next-meeting">Next meeting</a>{% else %}<a class="btn ghost" href="{{ '/about/' | relative_url }}">Join us</a>{% endif %}
+      </div>
+    </div>
+    <div class="hero-medallion" aria-hidden="true">
+      <img src="{{ '/assets/img/rosette.svg' | relative_url }}" alt="" width="520" height="520">
+    </div>
+  </div>
+</section>
+
+{% if next %}
+<section class="wrap band" id="next-meeting">
+  <h2 class="section-title"><span>Next meeting</span></h2>
+  <article class="next-card"{% if next.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
+    {%- assign tn = site.data.i18n[next.lang] | default: site.data.i18n.en -%}
+    <div class="date-tile" aria-hidden="true">
+      <span class="dt-month">{{ next.date | date: '%b' }}</span>
+      <span class="dt-day">{{ next.date | date: '%-d' }}</span>
+      <span class="dt-dow">{{ next.date | date: '%A' }}</span>
+    </div>
+    <div class="next-body">
+      <p class="eyebrow">{{ tn.upcoming }} · <time datetime="{{ next.date | date_to_xmlschema }}">{% include date.html d=next.date lang=next.lang %}, {{ next.date | date: '%-I:%M %p' }}</time></p>
+      <h3><a href="{{ next.url | relative_url }}">{{ next.title }}</a></h3>
+      {% if next.book_author %}<p class="byline">{{ tn.by }} {{ next.book_author }}</p>{% endif %}
+      {% if next.summary %}<p>{{ next.summary }}</p>{% endif %}
+      <p class="muted">{{ next.location | default: site.club.meeting_place }}</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ next.url | relative_url }}">Details &amp; reading guide</a>
+        <a class="btn ghost" href="{{ '/calendar.ics' | relative_url }}">Add to calendar</a>
+      </div>
+    </div>
+    <div class="next-cover">{% include cover.html s=next %}</div>
+  </article>
+</section>
+{% endif %}
+
+<section class="wrap band">
+  <h2 class="section-title"><span>Recently read</span></h2>
+  <div class="book-grid">
+    {%- assign shown = 0 -%}
+    {%- assign recent = sorted | reverse -%}
+    {%- for s in recent -%}
+      {%- assign ts = s.date | date: '%s' | plus: 0 -%}
+      {%- if ts < now and shown < 4 -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {% include book-card.html s=s %}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <p class="center"><a class="btn ghost" href="{{ '/books/' | relative_url }}">See the whole library</a></p>
+</section>
+
+<section class="stats-band">
+  <ul class="wrap stats">
+    <li><strong>{{ past_count }}</strong><span>books discussed</span></li>
+    <li><strong>{{ total_pages }}</strong><span>pages turned</span></li>
+    <li><strong>{{ languages }}</strong><span>languages</span></li>
+    <li><strong>{% if years < 1 %}1{% else %}{{ years }}{% endif %}</strong><span>{% if years > 1 %}years{% else %}year{% endif %} of reading</span></li>
+  </ul>
+</section>
+
+{% if quote %}
+<section class="wrap band">
+  <figure class="quote hero-quote"{% if quote.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
+    <blockquote><p>{{ quote.text }}</p></blockquote>
+    <figcaption>— {{ quote.who }}</figcaption>
+  </figure>
+</section>
+{% endif %}
+
+<section class="wrap band">
+  <h2 class="section-title"><span>How it works</span></h2>
+  <ol class="steps">
+    <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
+      <h3>Read</h3><p>Each month we pick a book together — fiction, poetry, history or ideas, in English or Persian.</p></li>
+    <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
+      <h3>Meet</h3><p>{{ site.club.meeting_rhythm }} at {{ site.club.meeting_place }}. Tea is on us.</p></li>
+    <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
+      <h3>Talk</h3><p>A host guides the conversation with a few questions. Every page of this site keeps the notes, quotes and photos.</p></li>
+  </ol>
+  <p class="center"><a class="btn primary" href="{{ '/contact/' | relative_url }}">Join the circle</a></p>
+</section>

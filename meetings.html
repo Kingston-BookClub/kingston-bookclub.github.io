@@ -1,0 +1,43 @@
+---
+title: Meetings
+title_fa: جلسه‌ها
+lede: Our calendar of evenings — what's coming up, and everything we've shared so far.
+permalink: /meetings/
+layout: default
+---
+{%- assign now = site.time | date: '%s' | plus: 0 | minus: 21600 -%}
+{%- assign sorted = site.sessions | sort: 'date' -%}
+<header class="page-hero">
+  <div class="wrap">
+    <h1>{{ page.title }}</h1>
+    <p class="hero-fa" lang="fa" dir="rtl">{{ page.title_fa }}</p>
+    <p class="lede">{{ page.lede }}</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ '/calendar.ics' | relative_url }}">Subscribe to the calendar</a>
+      <a class="btn ghost" href="{{ '/contact/' | relative_url }}">Suggest a book</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap band narrow-wide">
+  <h2 class="section-title"><span>Coming up</span></h2>
+  <ol class="timeline">
+    {%- assign any = false -%}
+    {%- for s in sorted -%}
+      {%- assign ts = s.date | date: '%s' | plus: 0 -%}
+      {%- if ts >= now -%}{%- assign any = true -%}{% include timeline-item.html s=s upcoming=true %}{%- endif -%}
+    {%- endfor -%}
+    {%- unless any %}<li class="timeline-empty">The next book is being chosen — <a href="{{ '/contact/' | relative_url }}">tell us your pick</a>.</li>{% endunless -%}
+  </ol>
+
+  {%- assign reversed = sorted | reverse -%}
+  {%- assign past = "" | split: "" -%}
+  {%- for s in reversed -%}{%- assign ts = s.date | date: '%s' | plus: 0 -%}{%- if ts < now -%}{%- assign past = past | push: s -%}{%- endif -%}{%- endfor -%}
+  {%- assign by_year = past | group_by_exp: 's', "s.date | date: '%Y'" -%}
+  {%- for y in by_year %}
+  <h2 class="section-title"><span>{{ y.name }}</span></h2>
+  <ol class="timeline">
+    {% for s in y.items %}{% include timeline-item.html s=s %}{% endfor %}
+  </ol>
+  {%- endfor %}
+</div>
