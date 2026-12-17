@@ -818,9 +818,11 @@
     inline-size: min(100%, 32rem);
     filter: drop-shadow(0 30px 40px rgb(4 40 34 / .45));
   }
-  .hero-medallion img { inline-size: 100%; block-size: auto; }
+  .hero-medallion { display: grid; }
+  .hero-medallion img { grid-area: 1 / 1; inline-size: 100%; block-size: auto; }
+  /* Only the inner rosette turns; the verse ring stays upright and readable. */
   @media (prefers-reduced-motion: no-preference) {
-    .hero-medallion img { animation: spin 240s linear infinite; }
+    .hero-medallion .medallion-core { animation: spin 240s linear infinite; }
   }
   @keyframes spin { to { rotate: 1turn; } }
 

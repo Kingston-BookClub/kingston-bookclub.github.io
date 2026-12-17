@@ -86,6 +86,63 @@ def beads(count, r, rad, fill, offset=0.0):
         for i in range(count))
 
 
+def verse_outline(text, font_file, size, r_base, where="top"):
+    """
+    Shape `text` with HarfBuzz and bend its outlines onto a circle of radius
+    r_base (the baseline). where="top": letters stand outward along the top;
+    where="bottom": letters stand upright along the bottom.
+    Returns (svg path data, half-angle in degrees covered by the text).
+    Needs:  pip install fonttools uharfbuzz brotli
+    """
+    import io
+    import uharfbuzz as hb
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.basePen import BasePen
+
+    tt = TTFont(font_file)
+    tt.flavor = None
+    raw = io.BytesIO()
+    tt.save(raw)
+    font = hb.Font(hb.Face(hb.Blob(raw.getvalue())))
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    buf.language = "fa"
+    hb.shape(font, buf, {})
+    order, glyphs = tt.getGlyphOrder(), tt.getGlyphSet()
+    scale = size / tt["head"].unitsPerEm
+
+    placed, x = [], 0
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):      # visual order, left to right
+        placed.append((order[info.codepoint], x + pos.x_offset, pos.y_offset))
+        x += pos.x_advance
+    width = x
+
+    def warp(px, py):
+        s, h = (px - width / 2) * scale, py * scale
+        if where == "top":
+            return pt(r_base + h, math.degrees(s / r_base))
+        return pt(r_base - h, 180 - math.degrees(s / r_base))
+
+    class WarpPen(BasePen):
+        def __init__(self, gs, dx, dy):
+            super().__init__(gs)
+            self.f, self.d = (lambda p: warp(dx + p[0], dy + p[1])), []
+
+        def _moveTo(self, p): self.d.append("M" + xy(self.f(p)))
+        def _lineTo(self, p): self.d.append("L" + xy(self.f(p)))
+        def _qCurveToOne(self, a, b): self.d.append("Q" + xy(self.f(a)) + " " + xy(self.f(b)))
+        def _curveToOne(self, a, b, c): self.d.append("C" + " ".join(xy(self.f(q)) for q in (a, b, c)))
+        def _closePath(self): self.d.append("Z")
+
+    d = []
+    for name, gx, gy in placed:
+        pen = WarpPen(glyphs, gx, gy)
+        glyphs[name].draw(pen)
+        d.extend(pen.d)
+    return "".join(d), math.degrees(width * scale / 2 / r_base)
+
+
 def write(name, body):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(body.strip() + "\n", encoding="utf-8")
@@ -142,9 +199,103 @@ def bud(fill=None, sepal=None, line=None, calyx=None):
 # --------------------------------------------------------------------------
 # 1. The medallion (hero piece): rosette band, lotus-and-bud ring, rosette
 # --------------------------------------------------------------------------
-def medallion():
+def open_book(w=26, h=20, page=None, line=None, cover=None, text_lines=4):
+    """Open book seen from the front, centred on 0,0 (about 2w x 1.3h)."""
+    page = page or "url(#page)"
+    line = line or P["gold_deep"]
+    cover = cover or P["gold"]
+    t = h * .16                                   # curvature of the page tops
+    L = (f"M0,{n(-h / 2 + t * .4)} Q{n(-w * .5)},{n(-h / 2 - t)} {n(-w)},{n(-h / 2)} "
+         f"L{n(-w)},{n(h / 2)} Q{n(-w * .5)},{n(h / 2 - t)} 0,{n(h / 2 + t * .4)}Z")
+    R = L.replace(f"{n(-w * .5)}", f"{n(w * .5)}").replace(f"{n(-w)},", f"{n(w)},")
+    pad = w * .09
+    cov = (f"M0,{n(-h / 2 + t * .4 + pad * .6)} Q{n(-w * .5)},{n(-h / 2 - t + pad)} {n(-w - pad)},{n(-h / 2 + pad * .8)} "
+           f"L{n(-w - pad)},{n(h / 2 + pad)} Q{n(-w * .5)},{n(h / 2 - t + pad * 1.6)} 0,{n(h / 2 + t * .4 + pad * 1.4)}Z")
+    covR = cov.replace(f"{n(-w * .5)}", f"{n(w * .5)}").replace(f"{n(-w - pad)},", f"{n(w + pad)},")
+    lines = []
+    for k in range(1, text_lines + 1):
+        y = -h / 2 + h * k / (text_lines + 1)
+        for sgn in (-1, 1):
+            x1, x2 = sgn * w * .16, sgn * w * .84
+            lines.append(f"M{n(x1)},{n(y + t * .25)} Q{n(sgn * w * .5)},{n(y - t * .55)} {n(x2)},{n(y + t * .1)}")
+    return (f'<path d="{cov}" fill="{cover}" stroke="{line}" stroke-width=".7"/>'
+            f'<path d="{covR}" fill="{cover}" stroke="{line}" stroke-width=".7"/>'
+            f'<path d="{L}" fill="{page}" stroke="{line}" stroke-width=".7"/>'
+            f'<path d="{R}" fill="{page}" stroke="{line}" stroke-width=".7"/>'
+            f'<path d="{" ".join(lines)}" fill="none" stroke="{P["jade"]}" stroke-width="{n(h * .035)}" stroke-linecap="round" opacity=".8"/>'
+            f'<path d="M0,{n(-h / 2 + t * .4)} V{n(h / 2 + t * .4)}" stroke="{line}" stroke-width=".9"/>')
+
+
+def clay_tablet(seed, w=29, h=21):
+    """Small cuneiform clay tablet (decorative wedges), centred on 0,0."""
+    rnd = random.Random(seed)
+    marks = []
+    for row in range(3):
+        y = -h / 2 + 4 + row * (h - 7) / 2
+        x = -w / 2 + 3.2
+        while x < w / 2 - 4:
+            kind = rnd.random()
+            if kind < .55:     # horizontal wedge
+                marks.append(f"M{n(x)},{n(y - .9)} L{n(x + 3.2)},{n(y)} L{n(x)},{n(y + .9)}Z"); x += 3.9
+            elif kind < .85:   # vertical wedge
+                marks.append(f"M{n(x - .9)},{n(y - 1.6)} L{n(x + .9)},{n(y - 1.6)} L{n(x)},{n(y + 1.8)}Z"); x += 2.6
+            else:              # angle wedge (winkelhaken)
+                marks.append(f"M{n(x + 2)},{n(y - 1.4)} L{n(x)},{n(y)} L{n(x + 2)},{n(y + 1.4)}"); x += 3.2
+    return (f'<rect x="{n(-w / 2)}" y="{n(-h / 2)}" width="{w}" height="{h}" rx="3.4" fill="url(#clay)" stroke="#6e4527" stroke-width=".7"/>'
+            f'<path d="{" ".join(marks)}" fill="#7a4d2c" stroke="#7a4d2c" stroke-width=".35" stroke-linejoin="round"/>')
+
+
+def medallion_svg(centre="rosette", band="rosettes", lotus_alt="bud",
+                  verse=("توانا بود هر که دانا بود", "ز دانش دل پیر برنا بود"),
+                  verse_font=("Amiri", 700, 27, 0), verse_span=50, band_flower_step=15, verse_file=None,
+                  part="all",
+                  cuneiform="\U000103AE\U000103A1\U000103B1\U000103A1\U000103B9 \U000103D0 "):
+    """
+    centre:    "rosette" (gold boss) | "book" (open book in the heart of the rosette)
+    band:      "rosettes" | "verse" (Persian inscription) | "cuneiform" | "tablets"
+    lotus_alt: "bud" | "book"  (what alternates with the lotus flowers)
+    Text bands use <text>; convert to outlines before shipping as an <img>.
+    """
     small = rosette12(14, P["ivory"], P["turq"], line=P["gold_deep"])
-    rosette_band = "".join(f'<g transform="translate({xy(pt(168, i * 18))})">{small}</g>' for i in range(20))
+    if band == "rosettes":
+        band_svg = ("".join(f'<g transform="translate({xy(pt(168, i * 18))})">{small}</g>' for i in range(20))
+                    + beads(20, 168, 2.2, P["gold"], offset=9))
+    elif band == "tablets":
+        band_svg = "".join(
+            f'<g transform="translate({xy(pt(168, i * 36))})">{small}</g>'
+            f'<g transform="rotate({n(i * 36 + 18)}) translate(0,-168)">{clay_tablet(i)}</g>' for i in range(10))
+    elif band == "verse":
+        r = 168
+        top = f"M{n(-r)},0 A{r},{r} 0 0 1 {r},0"
+        bot = f"M{n(-r)},0 A{r},{r} 0 0 0 {r},0"     # runs left-to-right under the centre: upright text
+        fam, weight, size, dy = verse_font
+        outlines = None
+        if verse_file:
+            top_d, span_t = verse_outline(verse[0], verse_file, size, r - dy, "top")
+            bot_d, span_b = verse_outline(verse[1], verse_file, size, r + dy, "bottom")
+            verse_span = max(span_t, span_b)
+            outlines = f'<path d="{top_d} {bot_d}" fill="{P["gold_light"]}"/>'
+        # small rosettes fill the band between the two lines of verse
+        free0, free1 = verse_span + 7, 180 - verse_span - 7
+        count = max(1, round((free1 - free0) / band_flower_step) + 1)
+        angles = [free0 + k * (free1 - free0) / (count - 1) for k in range(count)] if count > 1 else [90]
+        angles += [a + 180 for a in angles]
+        mid_ros = "".join(f'<g transform="translate({xy(pt(168, a))}) scale(.78)">{small}</g>' for a in angles)
+        band_svg = (outlines or f'<path id="vtop" d="{top}" fill="none"/><path id="vbot" d="{bot}" fill="none"/>'
+                    + "".join(
+                        f'<text font-family="{fam}" font-size="{n(size)}" font-weight="{weight}" fill="{P["gold_light"]}" '
+                        f'direction="rtl" dy="{n(dy)}"><textPath href="#{pid}" startOffset="50%" text-anchor="middle">{txt}</textPath></text>'
+                        for pid, txt in (("vtop", verse[0]), ("vbot", verse[1]))))
+        band_svg += mid_ros
+    elif band == "cuneiform":
+        r = 168
+        circ = 2 * math.pi * r
+        ring = f"M0,{-r} A{r},{r} 0 1 1 0,{r} A{r},{r} 0 1 1 0,{-r}"
+        band_svg = (f'<path id="cring" d="{ring}" fill="none"/>'
+                    f'<text font-family="Noto Sans Old Persian" font-size="22" fill="{P["gold_light"]}" dominant-baseline="central">'
+                    f'<textPath href="#cring" textLength="{n(circ * .995)}" lengthAdjust="spacing">{cuneiform * 9}</textPath></text>')
+    else:
+        raise ValueError(band)
 
     N = 16
     base_r, dip_r = 106, 97
@@ -153,25 +304,35 @@ def medallion():
         a1, a2 = i * 360 / (2 * N), (i + 1) * 360 / (2 * N)
         garland.append(f"M{xy(pt(base_r, a1))} Q{xy(pt(dip_r, (a1 + a2) / 2))} {xy(pt(base_r, a2))}")
     garland = " ".join(garland)
+    alt = (bud(fill=P["turq_light"]) if lotus_alt == "bud" else
+           f'<circle cy="-3" r="3" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width=".6"/>'
+           f'<g transform="translate(0,-17)">{open_book(11, 15, text_lines=3)}</g>')
     flowers = "".join(
         f'<g transform="rotate({n(i * 360 / N)}) translate(0,-{base_r}) scale(.98)">{lotus()}</g>'
-        f'<g transform="rotate({n((i + .5) * 360 / N)}) translate(0,-{base_r}) scale(.95)">{bud(fill=P["turq_light"])}</g>'
+        f'<g transform="rotate({n((i + .5) * 360 / N)}) translate(0,-{base_r}) scale(.95)">{alt}</g>'
         for i in range(N))
 
-    centre = (
-        ring_of(12, f'<path d="{leaf(22, 74, 7)}" fill="{P["jade"]}" stroke="{P["gold"]}" stroke-width=".7"/>', offset=15)
-        + ring_of(12, f'<path d="{petal(16, 86, 15)}" fill="url(#petal)" stroke="{P["gold_deep"]}" stroke-width=".9"/>')
-        + ring_of(12, f'<path d="{petal(26, 76, 7)}" fill="{P["turq"]}" stroke="{P["green"]}" stroke-width=".5"/>')
-        + ring_of(12, f'<path d="M0,-30 V-70" stroke="{P["gold_light"]}" stroke-width=".7"/>')
+    r1 = 16 if centre == "rosette" else 33
+    centre_svg = (
+        ring_of(12, f'<path d="{leaf(r1 + 6, 74, 7)}" fill="{P["jade"]}" stroke="{P["gold"]}" stroke-width=".7"/>', offset=15)
+        + ring_of(12, f'<path d="{petal(r1, 86, 15)}" fill="url(#petal)" stroke="{P["gold_deep"]}" stroke-width=".9"/>')
+        + ring_of(12, f'<path d="{petal(r1 + 10, 76, 7)}" fill="{P["turq"]}" stroke="{P["green"]}" stroke-width=".5"/>')
+        + ring_of(12, f'<path d="M0,-{r1 + 14} V-70" stroke="{P["gold_light"]}" stroke-width=".7"/>')
         + ring_of(12, f'<circle cy="-80" r="1.6" fill="{P["gold_deep"]}"/>')
     )
-    boss = (f'<circle r="19" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width="1"/>'
-            f'<circle r="14.5" fill="{P["green"]}"/>'
-            + beads(12, 11.5, 1.3, P["gold_light"]) +
-            f'<circle r="7.5" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1"/>'
-            f'<circle r="3.2" fill="{P["gold"]}"/>')
+    if centre == "rosette":
+        boss = (f'<circle r="19" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width="1"/>'
+                f'<circle r="14.5" fill="{P["green"]}"/>'
+                + beads(12, 11.5, 1.3, P["gold_light"]) +
+                f'<circle r="7.5" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1"/>'
+                f'<circle r="3.2" fill="{P["gold"]}"/>')
+    else:
+        boss = (f'<circle r="36" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width="1"/>'
+                f'<circle r="32.5" fill="{P["green"]}"/>'
+                + beads(24, 34.2, .9, P["gold_light"]) +
+                f'<g transform="translate(0,1)">{open_book(23, 26)}</g>')
 
-    write("medallion.svg", f'''
+    svg = f'''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-202 -202 404 404" role="img" aria-label="Decorative Achaemenid rosette medallion">
   <defs>
     <radialGradient id="glaze" r=".62">
@@ -186,14 +347,22 @@ def medallion():
       <stop offset="0" stop-color="#fffdf6"/>
       <stop offset="1" stop-color="#ecdcb6"/>
     </linearGradient>
+    <linearGradient id="page" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#efe3c4"/>
+    </linearGradient>
+    <linearGradient id="clay" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4a777"/>
+      <stop offset="1" stop-color="#b07a4c"/>
+    </linearGradient>
   </defs>
   <circle r="200" fill="{P["gold"]}"/>
   <circle r="197" fill="none" stroke="{P["gold_light"]}" stroke-width="1"/>
   <circle r="194" fill="{P["green_night"]}"/>
   {beads(96, 189.5, 1.7, P["ivory"])}
   <circle r="185" fill="{P["green"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
-  {rosette_band}
-  {beads(20, 168, 2.2, P["gold"], offset=9)}
+  {band_svg}
+  <!--core-->
   <circle r="151" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
   <circle r="147" fill="url(#glaze)" stroke="{P["gold_deep"]}" stroke-width=".8"/>
   <path d="{garland}" fill="none" stroke="{P["green"]}" stroke-width="3"/>
@@ -202,9 +371,29 @@ def medallion():
   <circle r="95" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
   {beads(60, 92, 1.4, P["jade"])}
   <circle r="89" fill="url(#field)" stroke="{P["gold"]}" stroke-width="1"/>
-  {centre}
+  {centre_svg}
   {boss}
-</svg>''')
+  <!--/core-->
+</svg>'''
+    head, rest = svg.split("<!--core-->")
+    core, tail = rest.split("<!--/core-->")
+    if part == "ring":        # static outer ring (rim, inscription band)
+        return head + tail
+    if part == "core":        # inner part, can rotate independently
+        return head[:head.index("</defs>") + 7] + core + tail
+    return head + core + tail
+
+
+FONTS = Path(__file__).resolve().parent / "fonts"
+# The club medallion: an open book at the heart of a 12-petal rosette, ringed by
+# Ferdowsi's verse on knowledge (in Lalezar, converted to outlines).
+MEDALLION = dict(centre="book", band="verse", verse_font=("Lalezar", 400, 27.2, 3.9),
+                 verse_file=FONTS / "lalezar-arabic-400-normal.woff2")
+
+
+def medallion():
+    for part, name in (("all", "medallion.svg"), ("ring", "medallion-ring.svg"), ("core", "medallion-core.svg")):
+        write(name, medallion_svg(part=part, **MEDALLION))
 
 
 def rosette_icon():
