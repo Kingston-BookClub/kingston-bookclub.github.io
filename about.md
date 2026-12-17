@@ -1,7 +1,7 @@
 ---
 title: About us
 title_fa: درباره‌ی ما
-lede: A small, warm circle of readers in Kingston who love good books and better conversation.
+lede: A small, warm group of readers in Kingston who love good books and better conversation.
 permalink: /about/
 ---
 
@@ -14,8 +14,8 @@ some in Persian, and many in both.
 
 <div lang="fa" dir="rtl" markdown="1">
 
-**حلقه‌ی ما** جایی است برای خواندن، گفت‌وگو و آشنایی. هر ماه یک کتاب را با هم می‌خوانیم
-و یک شب را به گفت‌وگو درباره‌ی آن می‌گذرانیم. خواندن به هر دو زبان را دوست داریم و
+**گروه ما** جایی است برای خواندن، گفت‌وگو و آشنایی. هر هفته، پنجشنبه‌شب‌ها، دور هم
+جمع می‌شویم تا کتابی را با هم بخوانیم و درباره‌اش گفت‌وگو کنیم. خواندن به هر دو زبان را دوست داریم و
 همه، با هر پیشینه‌ای، خوش‌آمدند.
 
 </div>

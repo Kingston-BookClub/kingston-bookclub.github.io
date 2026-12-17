@@ -4,7 +4,7 @@ title: The Little Prince
 title_alt: شازده کوچولو
 book_author: Antoine de Saint-Exupéry
 translator:
-date: 2026-10-17 18:00
+date: 2026-10-15 18:00
 lang: en
 genre: [Fiction, Classic, Philosophy]
 pages: 96
@@ -35,7 +35,7 @@ questions:
   - Is the ending sad, hopeful, or both?
 gallery:
   - src: meeting-1.svg
-    caption: Twelve of us around the big table at the library
+    caption: Twelve of us around the big table in Walter Light Hall
   - src: meeting-2.svg
     caption: Sara's hand-drawn boa constrictor
   - src: meeting-3.svg

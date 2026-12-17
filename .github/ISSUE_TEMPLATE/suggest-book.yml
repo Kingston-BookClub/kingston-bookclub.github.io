@@ -18,4 +18,4 @@ body:
       options: [English, فارسی, Either]
   - type: textarea
     id: why
-    attributes: { label: Why this book?, description: A sentence or two to convince the circle. }
+    attributes: { label: Why this book?, description: A sentence or two to convince the club. }

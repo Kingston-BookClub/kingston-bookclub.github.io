@@ -1,11 +1,12 @@
 {%- assign s = include.s -%}
+{%- if s.lang == 'fa' -%}{%- assign fa = ' lang="fa" dir="rtl"' -%}{%- else -%}{%- assign fa = '' -%}{%- endif -%}
 <article class="book-card reveal" data-lang="{{ s.lang }}" data-genres="{% for g in s.genre %}{{ g | slugify }} {% endfor %}">
   <a class="book-link" href="{{ s.url | relative_url }}">
     {% include cover.html s=s %}
-    <div class="book-meta"{% if s.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
-      <p class="book-date"><time datetime="{{ s.date | date_to_xmlschema }}">{% include date.html d=s.date lang=s.lang style="month" %}</time></p>
-      <h3 class="book-title">{{ s.title }}</h3>
-      {% if s.book_author %}<p class="book-author">{{ s.book_author }}</p>{% endif %}
+    <div class="book-meta">
+      <p class="book-date"><time datetime="{{ s.date | date_to_xmlschema }}">{% include date.html d=s.date lang="en" style="month" %}</time></p>
+      <h3 class="book-title"{{ fa }}>{{ s.title }}</h3>
+      {% if s.book_author %}<p class="book-author"{{ fa }}>{{ s.book_author }}</p>{% endif %}
     </div>
   </a>
   <ul class="tags" aria-label="Tags">

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kingston Book Circle — turquoise tile & Achaemenid rosette theme
+   Kingston Book Club — turquoise tile & Achaemenid rosette theme
    Pure modern CSS: no preprocessors, no JavaScript.
    ========================================================================== */
 
@@ -54,12 +54,12 @@
     --font-body: "Literata", "IRANSans", "Vazirmatn", "Iowan Old Style", Georgia, serif;
     --font-fa: "IRANSans", "Vazirmatn", Tahoma, sans-serif;
 
-    --step--1: clamp(0.84rem, 0.81rem + 0.14vw, 0.92rem);
-    --step-0:  clamp(1.02rem, 0.97rem + 0.25vw, 1.15rem);
-    --step-1:  clamp(1.25rem, 1.14rem + 0.5vw, 1.5rem);
-    --step-2:  clamp(1.6rem, 1.38rem + 1.05vw, 2.2rem);
-    --step-3:  clamp(2rem, 1.62rem + 1.9vw, 3.1rem);
-    --step-4:  clamp(2.5rem, 1.8rem + 3.4vw, 4.6rem);
+    --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+    --step-0:  clamp(0.98rem, 0.95rem + 0.15vw, 1.06rem);
+    --step-1:  clamp(1.12rem, 1.06rem + 0.3vw, 1.28rem);
+    --step-2:  clamp(1.38rem, 1.24rem + 0.7vw, 1.75rem);
+    --step-3:  clamp(1.7rem, 1.46rem + 1.2vw, 2.35rem);
+    --step-4:  clamp(2.1rem, 1.66rem + 2.2vw, 3.3rem);
 
     /* Space & shape */
     --space-s: clamp(0.75rem, 0.65rem + 0.5vw, 1rem);
@@ -72,8 +72,16 @@
     --ease: cubic-bezier(.2, .7, .2, 1);
   }
 
+  /* Theme switch sets data-theme on <html>; without it, follow the system. */
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"]  { color-scheme: dark; }
+  :root[data-theme="dark"] {
+    --wall: url("../img/hex-wall-night.svg");
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -10px rgb(0 0 0 / .6);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / .3), 0 26px 44px -16px rgb(0 0 0 / .75);
+  }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
       --wall: url("../img/hex-wall-night.svg");
       --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -10px rgb(0 0 0 / .6);
       --shadow-lift: 0 2px 4px rgb(0 0 0 / .3), 0 26px 44px -16px rgb(0 0 0 / .75);
@@ -195,8 +203,8 @@
     transition: rotate 1.2s var(--ease);
   }
   .brand:hover .brand-mark { rotate: 45deg; }
-  .brand-text { display: grid; line-height: 1.15; }
-  .brand-en { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, .9rem + 1vw, 1.35rem); }
+  .brand-text { display: grid; line-height: 1.15; white-space: nowrap; }
+  .brand-en { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.05rem, .95rem + .6vw, 1.25rem); }
   .brand-fa { font-family: var(--font-fa); font-size: .78rem; color: var(--muted); text-align: start; }
 
   .nav-desktop ul, .nav-mobile ul { list-style: none; padding: 0; display: flex; gap: .25rem; }
@@ -207,7 +215,7 @@
     border-radius: 99px;
     color: var(--text);
     text-decoration: none;
-    font-size: .95rem;
+    font-size: .9rem;
     transition: background-color .2s, color .2s;
   }
   .nav-desktop a:hover { background: color-mix(in oklab, var(--turq) 14%, transparent); }
@@ -222,6 +230,44 @@
     block-size: .55rem;
     background: var(--gold);
     mask: url("../img/star8.svg") center / contain no-repeat;
+  }
+
+  .header-tools { display: flex; align-items: center; gap: .6rem; }
+  .theme-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+  }
+  html:not([data-theme]) .theme-switch { display: none; }   /* no JavaScript */
+  .theme-switch button {
+    display: grid;
+    place-items: center;
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .25s, color .25s;
+  }
+  .theme-switch button:hover { color: var(--heading); }
+  .theme-switch button[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--turq-deep), var(--green));
+    color: var(--ivory);
+  }
+  .theme-switch svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .menu-button {
@@ -276,7 +322,7 @@
   .nav-mobile a {
     color: var(--ivory);
     font-family: var(--font-display);
-    font-size: 1.7rem;
+    font-size: 1.4rem;
     padding: .4rem 1rem;
   }
   .nav-mobile a[aria-current="page"] { background: rgb(255 255 255 / .12); }
@@ -301,6 +347,11 @@
     .nav-desktop { display: none; }
     .menu-button { display: inline-flex; }
   }
+  @media (width < 30rem) {
+    .menu-label { display: none; }
+    .menu-button { padding: .7rem .65rem; }
+    .header-tools { gap: .4rem; }
+  }
 
   /* ---- footer ---- */
   .site-footer {
@@ -309,17 +360,26 @@
     background-blend-mode: overlay;
     color: #d9e8e3;
     font-size: var(--step--1);
+    padding-block-start: 1.75rem;
   }
   .site-footer a { color: var(--turq-light); }
   .site-footer h2 {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     color: var(--cream);
     margin-block-end: .6rem;
   }
+  /* Fine line-art lotus-and-bud frieze, fading out at both ends */
   .tile-border, .frieze {
-    block-size: 48px;
-    background: url("../img/lotus-frieze.svg") 0 0 / 96px 48px repeat-x;
+    block-size: 22px;
+    background: var(--gold);
+    opacity: .6;
+    mask:
+      url("../img/lotus-line.svg") 0 50% / 58.67px 22px repeat-x,
+      linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
   }
+  .frieze { margin-block-start: 1.5rem; }
+  .tile-border { opacity: .45; }
   .footer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -364,7 +424,7 @@
     padding: .7rem 1.35rem;
     border-radius: 99px;
     border: 1.5px solid transparent;
-    font-size: .98rem;
+    font-size: .92rem;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
@@ -388,7 +448,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-size: var(--step-3);
+    font-size: var(--step-2);
     margin-block-end: var(--space-m);
     text-align: center;
   }
@@ -396,21 +456,22 @@
     content: "";
     flex: 1;
     block-size: 1px;
-    background: linear-gradient(to left, var(--gold), transparent);
+    background: linear-gradient(to left, color-mix(in oklab, var(--gold) 55%, transparent), transparent);
   }
-  .section-title::after { background: linear-gradient(to right, var(--gold), transparent); }
+  .section-title::after { background: linear-gradient(to right, color-mix(in oklab, var(--gold) 55%, transparent), transparent); }
   .section-title > span {
     position: relative;
-    padding-inline: 1.6rem;
+    padding-inline: 1.3rem;
   }
   .section-title > span::before, .section-title > span::after {
     content: "";
     position: absolute;
     inset-block-start: 50%;
-    inline-size: .9rem;
-    block-size: .9rem;
+    inline-size: .55rem;
+    block-size: .55rem;
     translate: 0 -50%;
     background: var(--gold);
+    opacity: .75;
     mask: url("../img/star8.svg") center / contain no-repeat;
   }
   .section-title > span::before { inset-inline-start: 0; }
@@ -425,7 +486,7 @@
     inline-size: min(18rem, 60%);
     block-size: 1.2rem;
     background:
-      linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat;
+      linear-gradient(to right, transparent, color-mix(in oklab, var(--gold) 60%, transparent) 30%, transparent 46%, transparent 54%, color-mix(in oklab, var(--gold) 60%, transparent) 70%, transparent) center / 100% 1px no-repeat;
     position: relative;
   }
   .divider span::after {
@@ -433,10 +494,9 @@
     position: absolute;
     inset: 0;
     margin: auto;
-    inline-size: 1.2rem;
+    inline-size: .7rem;
     background: var(--gold);
     mask: url("../img/star8.svg") center / contain no-repeat;
-    box-shadow: 0 0 0 .4rem var(--bg);
   }
 
   /* ---- tags / badges ---- */
@@ -577,12 +637,13 @@
     translate: 0 -6px;
     filter: drop-shadow(0 22px 22px rgb(6 40 34 / .3));
   }
-  .book-meta { display: grid; gap: .1rem; }
+  .book-meta { display: grid; gap: .1rem; text-align: left; }
+  .book-card .tags { justify-content: flex-start; }
   .book-date { font-size: var(--step--1); color: var(--gold-text); }
   .book-title { font-size: var(--step-1); transition: color .2s; }
   .book-link:hover .book-title { color: var(--accent); }
-  .book-author { color: var(--muted); font-size: .95rem; }
-  .book-meta:lang(fa) .book-title { font-size: 1.15rem; }
+  .book-author { color: var(--muted); font-size: .9rem; }
+  .book-title:lang(fa) { font-size: 1.05rem; }
 
   @container (width > 19rem) {
     .book-link { grid-template-columns: 40% 1fr; align-items: center; }
@@ -602,12 +663,12 @@
     position: absolute;
     inset-inline-start: 1rem;
     inset-block: 1.2rem;
-    inline-size: 4px;
-    border-radius: 4px;
+    inline-size: 2px;
+    border-radius: 2px;
     background: linear-gradient(var(--turq), var(--gold));
   }
   .quote blockquote { font-family: var(--font-display); font-size: var(--step-1); font-style: italic; line-height: 1.45; color: var(--heading); }
-  .quote:lang(fa) blockquote { font-family: var(--font-fa); font-style: normal; font-size: 1.15rem; line-height: 2.1; }
+  .quote:lang(fa) blockquote { font-family: var(--font-fa); font-style: normal; font-size: 1.05rem; line-height: 2.1; }
   .quote figcaption { margin-block-start: .6rem; color: var(--muted); font-size: var(--step--1); }
 
   /* ---- rating: eight-point stars filled to --r / 5 ---- */
@@ -706,6 +767,7 @@
     position: relative;
     overflow: clip;
     background: var(--wall) center / 330px;
+    border-block-end: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
     padding-block: clamp(2.5rem, 6vw, 6rem);
   }
   .hero::before {                       /* star-and-cross strip, like the photo */
@@ -715,7 +777,7 @@
     inset-inline-start: clamp(.5rem, 3vw, 2.5rem);
     inline-size: 34px;
     background: url("../img/rosette-band.svg") 0 0 / 34px 34px repeat-y;
-    box-shadow: 0 0 0 3px rgb(160 96 63 / .55);
+    box-shadow: 0 0 0 1px rgb(160 96 63 / .4);
   }
   .hero::after {                        /* soft vignette for depth */
     content: "";
@@ -802,7 +864,7 @@
   }
   .date-tile { background: radial-gradient(circle, #17675a, var(--green-night) 70%), var(--green); }
   .dt-month { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--turq-light); font-family: var(--font-body); }
-  .dt-day { font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; color: var(--cream); }
+  .dt-day { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--cream); }
   .dt-dow { font-size: .68rem; color: var(--gold); letter-spacing: .08em; font-family: var(--font-body); }
   @media (width < 44rem) {
     .next-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -816,7 +878,7 @@
     background: url("../img/hex-wall-night.svg") center / 260px, var(--green);
     background-blend-mode: soft-light;
     color: var(--ivory);
-    border-block: 3px solid var(--gold);
+    border-block: 1px solid color-mix(in oklab, var(--gold) 60%, transparent);
   }
   .stats {
     list-style: none;
@@ -826,12 +888,12 @@
     gap: 1rem;
     text-align: center;
   }
-  .stats strong { display: block; font-family: var(--font-display); font-size: var(--step-3); color: var(--cream); line-height: 1.1; }
+  .stats strong { display: block; font-family: var(--font-display); font-size: var(--step-2); color: var(--cream); line-height: 1.1; }
   .stats span { font-size: var(--step--1); color: var(--turq-light); letter-spacing: .1em; text-transform: uppercase; }
 
   .hero-quote { max-inline-size: 46rem; margin-inline: auto; text-align: center; padding-inline: var(--space-m); }
-  .hero-quote::before { inset-inline: 30%; inset-block: auto 0; inline-size: auto; block-size: 3px; }
-  .hero-quote blockquote { font-size: var(--step-2); }
+  .hero-quote::before { inset-inline: 30%; inset-block: auto 0; inline-size: auto; block-size: 1px; }
+  .hero-quote blockquote { font-size: var(--step-1); }
 
   /* ---- how it works ---- */
   .steps {
@@ -854,16 +916,17 @@
   .step-icon {
     display: grid;
     place-items: center;
-    inline-size: 4rem;
+    inline-size: 3.2rem;
     aspect-ratio: 1;
-    margin: 0 auto 1rem;
+    margin: 0 auto .9rem;
     background: linear-gradient(135deg, var(--turq), var(--turq-deep));
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     color: var(--ivory);
     font-family: var(--font-display);
-    font-size: 1.8rem;
+    font-size: 1.45rem;
     font-weight: 700;
   }
+  .steps h3 { font-size: var(--step-1); margin-block-end: .3rem; }
   .step-icon::before { content: counter(step); }
 
   /* ======== generic page hero ======== */
@@ -912,9 +975,9 @@
   .prose h2::after {
     content: "";
     display: block;
-    inline-size: 3rem;
-    block-size: 2px;
-    margin-block-start: .4rem;
+    inline-size: 2.5rem;
+    block-size: 1px;
+    margin-block-start: .45rem;
     background: linear-gradient(to right, var(--gold), transparent);
   }
   [dir="rtl"] .prose h2::after { background: linear-gradient(to left, var(--gold), transparent); }
@@ -932,7 +995,7 @@
   [dir="rtl"] .prose blockquote, .prose blockquote:lang(fa) { border-radius: .6rem 0 0 .6rem; font-style: normal; }
   .prose img { border-radius: var(--radius); box-shadow: var(--shadow); margin-inline: auto; }
   .prose figure figcaption { text-align: center; color: var(--muted); font-size: var(--step--1); margin-block-start: .5rem; }
-  .prose hr { border: 0; block-size: 1.2rem; background: url("../img/star8.svg") center / 1rem no-repeat, linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+  .prose hr { border: 0; block-size: 1.2rem; background: url("../img/star8.svg") center / .6rem no-repeat, linear-gradient(to right, transparent, var(--line) 20%, transparent 47%, transparent 53%, var(--line) 80%, transparent) center / 100% 1px no-repeat; opacity: .8; }
   .prose table { border-collapse: collapse; inline-size: 100%; font-size: .95em; }
   .prose :is(th, td) { padding: .5rem .75rem; border-block-end: 1px solid var(--line); text-align: start; }
   .prose code { font-size: .9em; padding: .1em .35em; border-radius: .3em; background: var(--surface-2); }
@@ -993,7 +1056,7 @@
   }
   .facts dt { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
   .facts:lang(fa) dt, .session:lang(fa) .facts dt { letter-spacing: 0; font-size: .85rem; }
-  .facts dd { font-size: .98rem; color: var(--heading); }
+  .facts dd { font-size: .94rem; color: var(--heading); }
 
   @media (width < 46rem) {
     .session-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -1062,7 +1125,7 @@
     color: var(--cream);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     mask: url("../img/star8.svg") center / contain no-repeat;
   }
   .session:lang(fa) .questions li::before { content: counter(q, persian); font-family: var(--font-fa); font-size: 1rem; }
@@ -1224,7 +1287,7 @@
   .timeline-item.is-upcoming::before { background: var(--gold); }
   .timeline-item time { flex-basis: 100%; font-size: var(--step--1); color: var(--gold-text); }
   .timeline-item a { font-family: var(--font-display); font-size: var(--step-1); color: var(--heading); text-decoration: none; }
-  .timeline-item:lang(fa) a { font-family: var(--font-fa); font-size: 1.1rem; }
+  .timeline-item:lang(fa) a { font-family: var(--font-fa); font-size: 1rem; }
   .timeline-item a:hover { color: var(--accent); }
   .timeline-item .tag { margin-inline-start: auto; }
   .timeline-empty { color: var(--muted); padding: 1rem 0; }

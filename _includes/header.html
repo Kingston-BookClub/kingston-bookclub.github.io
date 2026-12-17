@@ -9,9 +9,19 @@
       </span>
     </a>
     <nav class="nav-desktop" aria-label="Main">{% include nav-links.html %}</nav>
-    <button class="menu-button" popovertarget="mobile-menu" aria-label="Open menu">
-      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
-    </button>
+    <div class="header-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="light" aria-label="Light theme" title="Light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <button type="button" data-set-theme="dark" aria-label="Dark theme" title="Dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+      <button class="menu-button" popovertarget="mobile-menu" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      </button>
+    </div>
   </div>
   <nav id="mobile-menu" class="nav-mobile" popover aria-label="Main">
     <button class="menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">×</button>
@@ -19,3 +29,20 @@
     {% include nav-links.html %}
   </nav>
 </header>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll("[data-set-theme]");
+    function sync() {
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setTheme === root.dataset.theme)); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.dataset.theme = b.dataset.setTheme;
+        try { localStorage.setItem("theme", b.dataset.setTheme); } catch (e) {}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>

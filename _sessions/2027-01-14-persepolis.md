@@ -3,7 +3,7 @@
 title: Persepolis
 title_alt: پرسپولیس
 book_author: Marjane Satrapi
-date: 2027-01-16 18:00
+date: 2027-01-14 18:00
 lang: en
 genre: [Memoir, Graphic Novel]
 pages: 341

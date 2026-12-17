@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------------
 #  Site settings — edit these first
 # ---------------------------------------------------------------------------
-title: Kingston Book Circle
-title_fa: حلقه‌ی کتاب‌خوانی کینگستون
+title: Kingston Book Club
+title_fa: گروه کتاب‌خوانی کینگستون
 tagline: Reading together by the lake, one book at a time.
 description: >-
   A bilingual (English · فارسی) book club in Kingston, Ontario. We meet
-  monthly to read, discuss and share books, poetry and ideas.
+  weekly to read, discuss and share books, poetry and ideas.
 lang: en
 
 # For a user/organisation site (e.g. https://kingston-bookclub.github.io)
@@ -16,18 +16,19 @@ url: https://kingston-bookclub.github.io
 baseurl: ""
 
 timezone: America/Toronto
-author: Kingston Book Circle
+author: Kingston Book Club
 
 # Club details used across the site (footer, contact page, calendar invites)
 club:
   city: Kingston, Ontario
-  email: hello@example.com           # TODO: replace
-  meeting_place: Kingston Frontenac Public Library — Central Branch
-  meeting_address: 130 Johnson St, Kingston, ON K7L 1X8
-  meeting_map: https://www.openstreetmap.org/export/embed.html?bbox=-76.4900%2C44.2290%2C-76.4770%2C44.2350&layer=mapnik&marker=44.2321%2C-76.4835
-  meeting_rhythm: Third Saturday of every month, 6–8 pm
+  email: kingston.bookclub20@gmail.com
+  meeting_place: Queen's University — Walter Light Hall
+  meeting_address: 19 Union St, Kingston, ON K7L 3N9
+  meeting_map: https://www.google.com/maps?q=Walter+Light+Hall,+19+Union+St,+Kingston,+ON&output=embed
+  meeting_rhythm: Weekly, on Thursday evenings
   meeting_duration_minutes: 120
   founded: 2023
+  copyright_year: 2027
   # Contact form backend (no JavaScript needed). Create a free form at
   # https://formspree.io and paste its endpoint here, or leave empty to
   # fall back to a mailto: link.
@@ -35,9 +36,7 @@ club:
   # "Suggest a book" opens a GitHub issue form in this repository.
   repo: Kingston-BookClub/kingston-bookclub.github.io
   social:
-    - { name: Instagram, url: "https://instagram.com/" }
-    - { name: Telegram,  url: "https://t.me/" }
-    - { name: Goodreads, url: "https://www.goodreads.com/" }
+    - { name: Telegram group, url: "https://t.me/+dpXzYJMBV9cwNTYx" }
 
 # ---------------------------------------------------------------------------
 #  Collections — every book / meeting is one Markdown file in _sessions/

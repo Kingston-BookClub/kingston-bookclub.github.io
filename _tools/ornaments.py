@@ -279,6 +279,33 @@ def lotus_frieze():
 </svg>''')
 
 
+def lotus_line():
+    """Fine line-art lotus-and-bud frieze, used as a CSS mask (colour from CSS).
+
+    Drawn for a tile shown ~22px tall, so strokes stay close to one screen pixel.
+    """
+    W, H, base, s = 64, 24, 19.5, .4
+    sw = n(.85 / s)                       # ~.85 units after scaling
+    attrs = f'fill="none" stroke="#000" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
+    flower = (f'<path d="M-2,-6 C-10,-9 -16,-18 -19,-30"/><path d="M2,-6 C10,-9 16,-18 19,-30"/>'
+              f'<path transform="translate(0,-7) rotate(-20)" d="{petal(0, 33, 4.6)}"/>'
+              f'<path transform="translate(0,-7) rotate(20)" d="{petal(0, 33, 4.6)}"/>'
+              f'<path transform="translate(0,-7)" d="{petal(0, 40, 5.4)}"/>'
+              f'<path d="M-7,0 C-7,-5 -3.5,-7.5 0,-7.5 C3.5,-7.5 7,-5 7,0"/>')
+    budd = (f'<path transform="translate(0,-6)" d="{petal(0, 26, 5.6)}"/>'
+            f'<path d="M-1,-5 C-8,-9 -9,-19 -3.5,-27"/><path d="M1,-5 C8,-9 9,-19 3.5,-27"/>'
+            f'<path d="M-6,0 C-6,-4.5 -3,-6.5 0,-6.5 C3,-6.5 6,-4.5 6,0"/>')
+    garl = " ".join(f"M{x1 + 2.8},{base} Q{(x1 + x2) / 2},{base + 3.2} {x2 - 2.8},{base}"
+                    for x1, x2 in ((-16, 16), (16, 48), (48, 80)))
+    write("lotus-line.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+  <path d="{garl}" fill="none" stroke="#000" stroke-width=".7" stroke-linecap="round"/>
+  <g transform="translate(16 {base}) scale({s})" {attrs}>{flower}</g>
+  <g transform="translate(48 {base}) scale({s})" {attrs}>{budd}</g>
+  <circle cx="32" cy="{base + 1.6}" r=".9"/><circle cx="0" cy="{base + 1.6}" r=".9"/><circle cx="64" cy="{base + 1.6}" r=".9"/>
+</svg>''')
+
+
 def rosette_band():
     S = 32
     write("rosette-band.svg", f'''
@@ -337,6 +364,7 @@ if __name__ == "__main__":
              tones=["#0f3d38", "#124640", "#0d3631", "#16504a", "#0f3a35", "#1a5a52"], glaze=.2)
     hex_lines()
     lotus_frieze()
+    lotus_line()
     rosette_band()
     masks()
     favicon()

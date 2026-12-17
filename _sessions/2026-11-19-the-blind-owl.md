@@ -3,7 +3,7 @@
 title: بوف کور
 title_alt: The Blind Owl
 book_author: صادق هدایت
-date: 2026-11-21 18:00
+date: 2026-11-19 18:00
 lang: fa
 genre: [Fiction, Classic]
 pages: 128

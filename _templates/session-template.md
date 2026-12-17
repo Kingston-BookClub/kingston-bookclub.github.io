@@ -1,6 +1,6 @@
 ---
 # Copy this file into _sessions/ as  YYYY-MM-DD-short-name.md
-# (e.g. 2027-02-20-the-alchemist.md). The "short-name" becomes the URL:
+# (e.g. 2027-02-18-the-alchemist.md). The "short-name" becomes the URL:
 # /books/short-name/  — use Latin letters, digits and dashes only.
 # Put photos in  assets/sessions/short-name/  (same short-name).
 # Delete any line you don't need.
@@ -9,7 +9,7 @@ title: Book or session title
 title_alt:                     # optional: title in the other language
 book_author: Author name
 translator:                    # optional
-date: 2027-02-20 18:00         # meeting date & time (Kingston time)
+date: 2027-02-18 18:00         # meeting date & time (Kingston time)
 lang: en                       # en = English page · fa = Persian (right-to-left)
 genre: [Fiction]               # one or more: Fiction, Poetry, Memoir, History…
 pages: 250
