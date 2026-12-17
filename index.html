@@ -24,7 +24,7 @@ title: Home
     <div class="hero-panel">
       <p class="eyebrow">{{ site.club.city }} · Since {{ site.club.founded }}</p>
       <h1>{{ site.title }}</h1>
-      <p class="hero-fa" lang="fa" dir="rtl">{{ site.title_fa }}</p>
+      <p class="hero-fa" lang="fa">{{ site.title_fa }}</p>
       <p class="lede">{{ site.tagline }} We read in English and فارسی, and everyone is welcome at the table.</p>
       <div class="actions">
         <a class="btn primary" href="{{ '/books/' | relative_url }}">Explore the library</a>
@@ -32,10 +32,11 @@ title: Home
       </div>
     </div>
     <div class="hero-medallion" aria-hidden="true">
-      <img src="{{ '/assets/img/rosette.svg' | relative_url }}" alt="" width="520" height="520">
+      <img src="{{ '/assets/img/medallion.svg' | relative_url }}" alt="" width="520" height="520">
     </div>
   </div>
 </section>
+<div class="frieze" aria-hidden="true"></div>
 
 {% if next %}
 <section class="wrap band" id="next-meeting">

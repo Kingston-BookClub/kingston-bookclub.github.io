@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-Generates the decorative SVG artwork of the site (hex tile wall, rosette
-medallion, star-and-cross border, arch mask, small icons) from one palette.
+Generates the decorative SVG artwork of the site from one palette.
+
+Motifs are Achaemenid (Persepolis / Susa glazed brick): the 12-petal rosette,
+the lotus-and-bud frieze, rosette bands and stepped crenellations, plus the
+glazed hexagonal tile wall from the club's reference photo.
 
 Usage:  python3 _tools/ornaments.py        (writes into assets/img/)
 
@@ -14,20 +17,23 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets" / "img"
 
 PALETTE = {
-    "turq":       "#2fb3c2",   # glazed tile turquoise
-    "turq_light": "#7ed6dc",
-    "turq_deep":  "#16879a",
-    "grout":      "#a9e2e4",
-    "lapis":      "#17265e",   # medallion ground
-    "lapis_deep": "#0d1840",
-    "ivory":      "#fbf8f1",
+    "turq":       "#2ab0ab",   # glazed tile turquoise (slightly green)
+    "turq_light": "#9fdccf",
+    "jade":       "#2e8b6e",   # green accent
+    "green":      "#0f4a40",   # deep Persian green
+    "green_night": "#0a3530",
+    "ivory":      "#fbf7ec",
     "gold":       "#c9a14a",
+    "gold_light": "#e6c878",
     "gold_deep":  "#8f6c27",
-    "brick":      "#9b6b4b",
+    "lapis":      "#1d3270",   # used sparingly
+    "terra":      "#a0603f",
+    "grout":      "#b7e3d8",
 }
 P = PALETTE
 
 
+# ------------------------------------------------------------------ helpers --
 def n(x):
     s = f"{x:.2f}".rstrip("0").rstrip(".")
     return "0" if s in ("-0", "") else s
@@ -42,23 +48,8 @@ def xy(p):
     return f"{n(p[0])},{n(p[1])}"
 
 
-def star_polygon(count, step, r, rot=0.0):
-    """Path for the star polygon {count/step} (may be a compound of polygons)."""
-    g = math.gcd(count, step)
-    out = []
-    for s in range(g):
-        pts, i = [], s
-        for _ in range(count // g):
-            pts.append(pt(r, rot + i * 360 / count))
-            i = (i + step) % count
-        out.append("M" + " L".join(xy(p) for p in pts) + "Z")
-    return "".join(out)
-
-
 def point_star(points, r_out, r_in, rot=0.0):
-    pts = []
-    for i in range(points * 2):
-        pts.append(pt(r_out if i % 2 == 0 else r_in, rot + i * 180 / points))
+    pts = [pt(r_out if i % 2 == 0 else r_in, rot + i * 180 / points) for i in range(points * 2)]
     return "M" + " L".join(xy(p) for p in pts) + "Z"
 
 
@@ -69,79 +60,170 @@ def scallop(lobes, r_valley, r_arc, rot=0.0):
     return "".join(d) + "Z"
 
 
+def petal(r1, r2, w):
+    """Achaemenid rosette petal pointing up (-y): narrow at r1, round tip at r2."""
+    L = r2 - r1
+    return (f"M0,{n(-r1)} C{n(w * .25)},{n(-(r1 + L * .3))} {n(w)},{n(-(r1 + L * .5))} {n(w * .96)},{n(-(r1 + L * .78))} "
+            f"C{n(w * .9)},{n(-(r2 + L * .04))} {n(-w * .9)},{n(-(r2 + L * .04))} {n(-w * .96)},{n(-(r1 + L * .78))} "
+            f"C{n(-w)},{n(-(r1 + L * .5))} {n(-w * .25)},{n(-(r1 + L * .3))} 0,{n(-r1)}Z")
+
+
+def leaf(r1, r2, w):
+    """Pointed leaf (both ends sharp)."""
+    L = r2 - r1
+    return (f"M0,{n(-r1)} C{n(w)},{n(-(r1 + L * .3))} {n(w * .7)},{n(-(r1 + L * .8))} 0,{n(-r2)} "
+            f"C{n(-w * .7)},{n(-(r1 + L * .8))} {n(-w)},{n(-(r1 + L * .3))} 0,{n(-r1)}Z")
+
+
+def ring_of(count, inner_svg, r=0, offset=0.0):
+    return "".join(f'<g transform="rotate({n(offset + i * 360 / count)}) translate(0,{n(-r)})">{inner_svg}</g>'
+                   for i in range(count))
+
+
+def beads(count, r, rad, fill, offset=0.0):
+    return "".join(
+        f'<circle cx="{n(pt(r, offset + i * 360 / count)[0])}" cy="{n(pt(r, offset + i * 360 / count)[1])}" r="{rad}" fill="{fill}"/>'
+        for i in range(count))
+
+
 def write(name, body):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(body.strip() + "\n", encoding="utf-8")
     print("wrote", OUT / name)
 
 
+# ------------------------------------------------- reusable motif fragments --
+def rosette12(R, petal_fill, inner_fill, boss=True, line=None, sepals=True):
+    """A small Achaemenid 12-petal rosette centred on 0,0."""
+    line = line or P["green"]
+    out = []
+    if sepals:
+        out.append(ring_of(12, f'<path d="{leaf(R * .3, R * .78, R * .09)}" fill="{P["gold"]}"/>', offset=15))
+    out.append(ring_of(12, f'<path d="{petal(R * .22, R, R * .2)}" fill="{petal_fill}" stroke="{line}" stroke-width="{n(R * .035)}"/>'))
+    if inner_fill:
+        out.append(ring_of(12, f'<path d="{petal(R * .34, R * .82, R * .085)}" fill="{inner_fill}"/>'))
+    if boss:
+        out.append(f'<circle r="{n(R * .26)}" fill="{P["gold"]}" stroke="{line}" stroke-width="{n(R * .03)}"/>'
+                   f'<circle r="{n(R * .15)}" fill="{P["ivory"]}"/><circle r="{n(R * .07)}" fill="{P["gold_deep"]}"/>')
+    return "".join(out)
+
+
+def lotus(fill=None, fill2=None, sepal=None, line=None):
+    """Open lotus flower, base at 0,0, pointing up, ~44 units tall."""
+    fill = fill or P["ivory"]
+    fill2 = fill2 or P["turq_light"]
+    sepal = sepal or P["green"]
+    line = line or P["gold_deep"]
+    sw = .6
+    parts = [
+        f'<path d="M-2,-7 C-11,-10 -19,-20 -23,-35 C-16,-29 -9,-22 -1,-14Z" fill="{sepal}" stroke="{line}" stroke-width="{sw}"/>',
+        f'<path d="M2,-7 C11,-10 19,-20 23,-35 C16,-29 9,-22 1,-14Z" fill="{sepal}" stroke="{line}" stroke-width="{sw}"/>',
+    ]
+    for ang, length, w, f in ((-30, 30, 4.6, fill2), (30, 30, 4.6, fill2), (-15, 36, 5, fill), (15, 36, 5, fill), (0, 41, 5.6, fill)):
+        parts.append(f'<path transform="translate(0,-7) rotate({ang})" d="{petal(0, length, w)}" fill="{f}" stroke="{line}" stroke-width="{sw}"/>')
+    parts.append(f'<path transform="translate(0,-7)" d="M0,-4 V-36" stroke="{P["gold"]}" stroke-width=".6"/>')
+    parts.append(f'<path d="M-8,0 C-8,-6 -4,-9 0,-9 C4,-9 8,-6 8,0Z" fill="{P["gold"]}" stroke="{line}" stroke-width="{sw}"/>')
+    parts.append(f'<path d="M-5,-1 C-5,-4 -2.5,-6 0,-6 C2.5,-6 5,-4 5,-1" fill="none" stroke="{line}" stroke-width=".5"/>')
+    return "".join(parts)
+
+
+def bud(fill=None, sepal=None, line=None, calyx=None):
+    """Closed lotus bud, base at 0,0, pointing up, ~33 units tall."""
+    fill = fill or P["ivory"]
+    sepal = sepal or P["green"]
+    line = line or P["gold_deep"]
+    calyx = calyx or P["gold"]
+    return (f'<path transform="translate(0,-6)" d="{petal(0, 27, 6.2)}" fill="{fill}" stroke="{line}" stroke-width=".6"/>'
+            f'<path d="M0,-5 C-9,-9 -10,-21 -3,-31 C-5,-21 -4,-13 0,-7Z" fill="{sepal}" stroke="{line}" stroke-width=".6"/>'
+            f'<path d="M0,-5 C9,-9 10,-21 3,-31 C5,-21 4,-13 0,-7Z" fill="{sepal}" stroke="{line}" stroke-width=".6"/>'
+            f'<path d="M-7,0 C-7,-5 -3.5,-7.5 0,-7.5 C3.5,-7.5 7,-5 7,0Z" fill="{calyx}" stroke="{line}" stroke-width=".6"/>')
+
+
 # --------------------------------------------------------------------------
-# 1. Rosette medallion (the hero piece) -- 16-fold, scalloped, interlaced
+# 1. The medallion (hero piece): rosette band, lotus-and-bud ring, rosette
 # --------------------------------------------------------------------------
-def rosette():
-    L = 16
-    leaf = "M0,-9 C5,-4 5,2 0,6 C-5,2 -5,-4 0,-9Z"
-    tiny = "M0,-4.5 C2.4,-2 2.4,1 0,3 C-2.4,1 -2.4,-2 0,-4.5Z"
+def medallion():
+    small = rosette12(14, P["ivory"], P["turq"], line=P["gold_deep"])
+    rosette_band = "".join(f'<g transform="translate({xy(pt(168, i * 18))})">{small}</g>' for i in range(20))
 
-    def ribbon(d, w=4.6, inner=2.6, core=P["turq"]):
-        return (f'<path d="{d}" fill="none" stroke="{P["lapis_deep"]}" stroke-width="{w + 1.6}" stroke-linejoin="round"/>'
-                f'<path d="{d}" fill="none" stroke="{P["ivory"]}" stroke-width="{w}" stroke-linejoin="round"/>'
-                f'<path d="{d}" fill="none" stroke="{core}" stroke-width="{inner}" stroke-linejoin="round"/>')
+    N = 16
+    base_r, dip_r = 106, 97
+    garland = []
+    for i in range(2 * N):
+        a1, a2 = i * 360 / (2 * N), (i + 1) * 360 / (2 * N)
+        garland.append(f"M{xy(pt(base_r, a1))} Q{xy(pt(dip_r, (a1 + a2) / 2))} {xy(pt(base_r, a2))}")
+    garland = " ".join(garland)
+    flowers = "".join(
+        f'<g transform="rotate({n(i * 360 / N)}) translate(0,-{base_r}) scale(.98)">{lotus()}</g>'
+        f'<g transform="rotate({n((i + .5) * 360 / N)}) translate(0,-{base_r}) scale(.95)">{bud(fill=P["turq_light"])}</g>'
+        for i in range(N))
 
-    lobe_leaves = "".join(
-        f'<use href="#leaf" transform="rotate({n((i + .5) * 360 / L)}) translate(0,-85)"/>'
-        for i in range(L))
-    cusp_dots = "".join(
-        f'<circle cx="{n(pt(83.5, i * 360 / L)[0])}" cy="{n(pt(83.5, i * 360 / L)[1])}" r="1.6" fill="{P["gold"]}"/>'
-        for i in range(L))
-    ring_petals = "".join(
-        f'<use href="#tiny" transform="rotate({n(i * 360 / L)}) translate(0,-63)"/>'
-        for i in range(L))
-    inner_petals = "".join(
-        f'<use href="#tiny" transform="rotate({n((i + .5) * 360 / 8)}) translate(0,-41) scale(1.25)"/>'
-        for i in range(8))
-    gold_ring = "".join(
-        f'<circle cx="{n(pt(71, (i + .5) * 360 / L)[0])}" cy="{n(pt(71, (i + .5) * 360 / L)[1])}" r="1.9" fill="{P["gold"]}"/>'
-        for i in range(L))
+    centre = (
+        ring_of(12, f'<path d="{leaf(22, 74, 7)}" fill="{P["jade"]}" stroke="{P["gold"]}" stroke-width=".7"/>', offset=15)
+        + ring_of(12, f'<path d="{petal(16, 86, 15)}" fill="url(#petal)" stroke="{P["gold_deep"]}" stroke-width=".9"/>')
+        + ring_of(12, f'<path d="{petal(26, 76, 7)}" fill="{P["turq"]}" stroke="{P["green"]}" stroke-width=".5"/>')
+        + ring_of(12, f'<path d="M0,-30 V-70" stroke="{P["gold_light"]}" stroke-width=".7"/>')
+        + ring_of(12, f'<circle cy="-80" r="1.6" fill="{P["gold_deep"]}"/>')
+    )
+    boss = (f'<circle r="19" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width="1"/>'
+            f'<circle r="14.5" fill="{P["green"]}"/>'
+            + beads(12, 11.5, 1.3, P["gold_light"]) +
+            f'<circle r="7.5" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1"/>'
+            f'<circle r="3.2" fill="{P["gold"]}"/>')
 
-    body = f'''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102 -102 204 204" role="img" aria-label="Decorative rosette">
+    write("medallion.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-202 -202 404 404" role="img" aria-label="Decorative Achaemenid rosette medallion">
   <defs>
-    <path id="leaf" d="{leaf}" fill="{P["ivory"]}" stroke="{P["turq_deep"]}" stroke-width=".8"/>
-    <path id="tiny" d="{tiny}" fill="{P["ivory"]}"/>
-    <radialGradient id="glow" r=".75">
-      <stop offset="0" stop-color="#22357a"/>
-      <stop offset="1" stop-color="{P["lapis_deep"]}"/>
+    <radialGradient id="glaze" r=".62">
+      <stop offset=".55" stop-color="#3cc2b6"/>
+      <stop offset="1" stop-color="{P["turq"]}"/>
     </radialGradient>
+    <radialGradient id="field" r=".5">
+      <stop offset="0" stop-color="#14594d"/>
+      <stop offset="1" stop-color="{P["green_night"]}"/>
+    </radialGradient>
+    <linearGradient id="petal" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#ecdcb6"/>
+    </linearGradient>
   </defs>
-  <path d="{scallop(L, 86, 19)}" fill="{P["gold"]}" stroke="{P["gold_deep"]}" stroke-width="1"/>
-  <path d="{scallop(L, 82.5, 18)}" fill="{P["ivory"]}"/>
-  <path d="{scallop(L, 80.5, 17.4)}" fill="url(#glow)"/>
-  {lobe_leaves}
-  {cusp_dots}
-  <circle r="75" fill="none" stroke="{P["turq_light"]}" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
-  {gold_ring}
-  {ring_petals}
-  {ribbon(star_polygon(L, 5, 78, 360 / L / 2), w=3.8, inner=2.1)}
-  {ribbon(star_polygon(L, 3, 56), w=2.4, inner=1.1, core=P["gold"])}
-  {inner_petals}
-  {ribbon(star_polygon(8, 3, 36, 22.5), w=3.6, inner=2)}
-  <path d="{point_star(16, 21, 13)}" fill="{P["ivory"]}" stroke="{P["turq_deep"]}" stroke-width=".8"/>
-  <path d="{point_star(8, 14, 7.5, 22.5)}" fill="{P["turq"]}" stroke="{P["lapis_deep"]}" stroke-width=".8"/>
-  <path d="{point_star(8, 6.5, 3.6)}" fill="{P["lapis"]}"/>
-  <circle r="2" fill="{P["gold"]}"/>
-</svg>'''
-    write("rosette.svg", body)
+  <circle r="200" fill="{P["gold"]}"/>
+  <circle r="197" fill="none" stroke="{P["gold_light"]}" stroke-width="1"/>
+  <circle r="194" fill="{P["green_night"]}"/>
+  {beads(96, 189.5, 1.7, P["ivory"])}
+  <circle r="185" fill="{P["green"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
+  {rosette_band}
+  {beads(20, 168, 2.2, P["gold"], offset=9)}
+  <circle r="151" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
+  <circle r="147" fill="url(#glaze)" stroke="{P["gold_deep"]}" stroke-width=".8"/>
+  <path d="{garland}" fill="none" stroke="{P["green"]}" stroke-width="3"/>
+  <path d="{garland}" fill="none" stroke="{P["gold_light"]}" stroke-width="1"/>
+  {flowers}
+  <circle r="95" fill="{P["ivory"]}" stroke="{P["gold"]}" stroke-width="1.2"/>
+  {beads(60, 92, 1.4, P["jade"])}
+  <circle r="89" fill="url(#field)" stroke="{P["gold"]}" stroke-width="1"/>
+  {centre}
+  {boss}
+</svg>''')
+
+
+def rosette_icon():
+    """Coloured 12-petal rosette, used on generated book covers."""
+    write("rosette12.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <circle r="31" fill="{P["green"]}" stroke="{P["gold"]}" stroke-width="1.5"/>
+  {rosette12(27, P["ivory"], P["turq"], line=P["gold_deep"])}
+</svg>''')
 
 
 # --------------------------------------------------------------------------
-# 2. Hexagonal glazed-tile wall (seamless pattern)
+# 2. Glazed hexagonal tile wall (seamless pattern)
 # --------------------------------------------------------------------------
 def hex_wall(name="hex-wall.svg", r=22, cols=6, rows=6, seed=7, tones=None, grout=None, glaze=.38):
     rnd = random.Random(seed)
     W = math.sqrt(3) * r
     TW, TH = cols * W, rows * 1.5 * r
-    tones = tones or ["#2fb3c2", "#36bcc9", "#29a9ba", "#3fc2cc", "#24a2b4", "#45c6cf", "#2bafbf"]
+    tones = tones or ["#2fb3b8", "#33b9ad", "#2aa9a6", "#3cc0b4", "#26a19f", "#45c4b8", "#2db0b0", "#38b7a4"]
     grout = grout or P["grout"]
     colour = {(i, j): rnd.choice(tones) for i in range(cols) for j in range(rows)}
     sheen = {(i, j): rnd.uniform(.55, 1) for i in range(cols) for j in range(rows)}
@@ -154,24 +236,22 @@ def hex_wall(name="hex-wall.svg", r=22, cols=6, rows=6, seed=7, tones=None, grou
             pts = " ".join(xy((cx + px * .93, cy + py * .93))
                            for px, py in (pt(r, a) for a in range(0, 360, 60)))
             shapes.append(f'<polygon points="{pts}" fill="{colour[k]}"/>')
-            shapes.append(f'<polygon points="{pts}" fill="url(#g)" opacity="{n(sheen[k] * glaze / .38)}"/>')
-    body = f'''
+            shapes.append(f'<polygon points="{pts}" fill="url(#g)" opacity="{n(sheen[k])}"/>')
+    write(name, f'''
 <svg xmlns="http://www.w3.org/2000/svg" width="{n(TW)}" height="{n(TH)}" viewBox="0 0 {n(TW)} {n(TH)}">
   <defs>
     <radialGradient id="g" cx=".32" cy=".28" r=".8">
       <stop offset="0" stop-color="#fff" stop-opacity="{glaze}"/>
       <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#05364a" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#05362e" stop-opacity=".22"/>
     </radialGradient>
   </defs>
   <rect width="100%" height="100%" fill="{grout}"/>
   {"".join(shapes)}
-</svg>'''
-    write(name, body)
+</svg>''')
 
 
 def hex_lines(r=22):
-    """Outline-only lattice, used as a CSS mask for subtle page textures."""
     W = math.sqrt(3) * r
     d = (f"M0,{n(.5 * r)} L{n(W / 2)},0 L{n(W)},{n(.5 * r)} M0,{n(.5 * r)} V{n(1.5 * r)} "
          f"L{n(W / 2)},{n(2 * r)} L{n(W)},{n(1.5 * r)} V{n(.5 * r)} M{n(W / 2)},{n(2 * r)} V{n(3 * r)}")
@@ -182,56 +262,67 @@ def hex_lines(r=22):
 
 
 # --------------------------------------------------------------------------
-# 3. Star-and-cross border strip (the band at the left of the photo)
+# 3. Friezes: lotus-and-bud (horizontal) and rosette band (vertical)
 # --------------------------------------------------------------------------
-CROSS = ("M-3.4,-6.2 L0,-10 L3.4,-6.2 L3.4,-3.4 L6.2,-3.4 L10,0 L6.2,3.4 L3.4,3.4 L3.4,6.2 "
-         "L0,10 L-3.4,6.2 L-3.4,3.4 L-6.2,3.4 L-10,0 L-6.2,-3.4 L-3.4,-3.4Z")
-
-
-def border(vertical=False):
-    star = point_star(8, 10.5, 6.2)
-    inner = point_star(8, 4.2, 2.4)
-    g = (f'<rect width="48" height="28" fill="{P["lapis"]}"/>'
-         f'<rect y="0" width="48" height="2" fill="{P["gold"]}"/><rect y="26" width="48" height="2" fill="{P["gold"]}"/>'
-         f'<path transform="translate(12 14)" d="{star}" fill="{P["ivory"]}"/>'
-         f'<path transform="translate(12 14)" d="{inner}" fill="{P["turq"]}"/>'
-         f'<path transform="translate(36 14)" d="{CROSS}" fill="{P["turq"]}" stroke="{P["turq_light"]}" stroke-width=".7"/>'
-         f'<circle cx="36" cy="14" r="1.6" fill="{P["gold"]}"/>')
-    if vertical:
-        write("border-v.svg", f'''
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="48" viewBox="0 0 28 48">
-  <g transform="rotate(90) translate(0 -28)">{g}</g>
+def lotus_frieze():
+    W, H, base = 80, 40, 31
+    garl = " ".join(f"M{x1},{base} Q{(x1 + x2) / 2},{base + 6} {x2},{base}" for x1, x2 in ((-20, 20), (20, 60), (60, 100)))
+    write("lotus-frieze.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+  <rect width="{W}" height="{H}" fill="{P["green"]}"/>
+  <rect y="0" width="{W}" height="2" fill="{P["gold"]}"/>
+  <rect y="{H - 2}" width="{W}" height="2" fill="{P["gold"]}"/>
+  <path d="M0,3.6 H{W} M0,{H - 3.6} H{W}" stroke="{P["gold_light"]}" stroke-width=".5" opacity=".7"/>
+  <path d="{garl}" fill="none" stroke="{P["gold_light"]}" stroke-width="1.1"/>
+  <g transform="translate(20 {base}) scale(.58)">{lotus(fill2=P["turq_light"], sepal=P["jade"])}</g>
+  <g transform="translate(60 {base}) scale(.58)">{bud(fill=P["turq_light"], sepal=P["jade"])}</g>
 </svg>''')
-    else:
-        write("border-h.svg", f'''
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="28" viewBox="0 0 48 28">{g}</svg>''')
+
+
+def rosette_band():
+    S = 32
+    write("rosette-band.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" width="{S}" height="{S}" viewBox="0 0 {S} {S}">
+  <rect width="{S}" height="{S}" fill="{P["green"]}"/>
+  <rect x="2" y="1" width="{S - 4}" height="{S - 2}" fill="none" stroke="{P["gold"]}" stroke-width=".7"/>
+  <rect x="0" width="1.4" height="{S}" fill="{P["gold"]}"/><rect x="{S - 1.4}" width="1.4" height="{S}" fill="{P["gold"]}"/>
+  <g transform="translate({S / 2} {S / 2})">{rosette12(12, P["ivory"], P["turq"], line=P["gold_deep"], sepals=False)}</g>
+</svg>''')
 
 
 # --------------------------------------------------------------------------
-# 4. Small shapes used as CSS masks (colour comes from CSS)
+# 4. Shapes used as CSS masks / icons (colour comes from CSS)
 # --------------------------------------------------------------------------
 def masks():
     write("star8.svg", f'''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24"><path d="{point_star(8, 12, 7)}"/></svg>''')
-    write("cross.svg", f'''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 20"><path d="{CROSS}"/></svg>''')
-    # Persian pointed arch (stretched freely by CSS mask-size: 100% 100%)
-    write("arch.svg", '''
+    write("rosette-mask.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">{ring_of(12, f'<path d="{petal(2.5, 12, 2.4)}"/>')}<circle r="3"/></svg>''')
+    write("bud-mask.svg", f'''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -36 20 38">{bud(fill="#000", sepal="#000", line="#000", calyx="#000")}</svg>''')
+    # Book cover silhouette: rectangle crowned with Persepolis stepped merlons
+    d = ["M0,150 V9"]
+    for i in range(5):
+        x = i * 20
+        d.append(f"L{n(x + .8)},9 V6 H{n(x + 4)} V3 H{n(x + 7.5)} V0 H{n(x + 12.5)} V3 H{n(x + 16)} V6 H{n(x + 19.2)} V9")
+    d.append("L100,9 V150Z")
+    write("cover-shape.svg", f'''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150" preserveAspectRatio="none">
-  <path d="M0,150 V46 C0,24 26,10 50,0 C74,10 100,24 100,46 V150Z"/>
+  <path d="{" ".join(d)}"/>
 </svg>''')
-    write("arch-line.svg", f'''
+    write("cover-line.svg", f'''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150" preserveAspectRatio="none">
-  <path d="M1,149 V46 C1,24.6 26.5,11 50,1.1 C73.5,11 99,24.6 99,46 V149Z" fill="none" stroke="{P["gold"]}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  <rect x="1" y="1" width="98" height="148" fill="none" stroke="{P["gold"]}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  <rect x="4" y="3" width="92" height="144" fill="none" stroke="{P["gold"]}" stroke-width=".6" vector-effect="non-scaling-stroke" opacity=".8"/>
 </svg>''')
     write("scallop.svg", f'''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><path d="{scallop(16, 88, 20)}"/></svg>''')
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><path d="{scallop(12, 86, 25)}"/></svg>''')
 
 
 def favicon():
     write("favicon.svg", f'''
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">
-  <path d="{point_star(8, 12, 8.4)}" fill="{P["lapis"]}"/>
+  <path d="{point_star(8, 12, 8.4)}" fill="{P["green"]}"/>
   <path d="{point_star(8, 8.6, 5.2, 22.5)}" fill="{P["turq"]}"/>
   <path d="{point_star(8, 4.4, 2.6)}" fill="{P["ivory"]}"/>
   <circle r="1.2" fill="{P["gold"]}"/>
@@ -239,12 +330,13 @@ def favicon():
 
 
 if __name__ == "__main__":
-    rosette()
+    medallion()
+    rosette_icon()
     hex_wall()
-    hex_wall("hex-wall-night.svg", seed=11, grout="#0f2a4a",
-             tones=["#123a6b", "#16427a", "#113664", "#194a84", "#0f325e", "#1a4f8a"], glaze=.22)
+    hex_wall("hex-wall-night.svg", seed=11, grout="#082a25",
+             tones=["#0f3d38", "#124640", "#0d3631", "#16504a", "#0f3a35", "#1a5a52"], glaze=.2)
     hex_lines()
-    border()
-    border(vertical=True)
+    lotus_frieze()
+    rosette_band()
     masks()
     favicon()

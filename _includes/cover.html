@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign s = include.s -%}
 {%- assign variant = s.title | size | modulo: 4 -%}
-<div class="arch {{ include.size }}" style="view-transition-name: cover-{{ s.slug }}">
+<div class="book-cover {{ include.size }}" style="view-transition-name: cover-{{ s.slug }}">
   {%- if s.image -%}
     {%- if s.image contains '://' -%}{%- assign src = s.image -%}{%- else -%}{%- assign src = s.image | relative_url -%}{%- endif -%}
     <img src="{{ src }}" alt="Cover of {{ s.title | escape }}" loading="lazy" decoding="async">
