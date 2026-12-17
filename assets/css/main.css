@@ -924,7 +924,7 @@
     display: grid;
     place-items: center;
     inline-size: 3.2rem;
-    aspect-ratio: 1;
+    aspect-ratio: 0.9;                  /* point-up hexagon (regular would be 0.866) */
     margin: 0 auto .9rem;
     background: linear-gradient(135deg, var(--turq), var(--turq-deep));
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -1285,7 +1285,7 @@
     inset-inline-start: -1.95rem;
     inset-block-start: 1.35rem;
     inline-size: 1.15rem;
-    aspect-ratio: 1;
+    aspect-ratio: 0.9;
     background: var(--turq-deep);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
