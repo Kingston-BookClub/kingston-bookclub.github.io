@@ -219,7 +219,8 @@ def rosette_icon():
 # --------------------------------------------------------------------------
 # 2. Glazed hexagonal tile wall (seamless pattern)
 # --------------------------------------------------------------------------
-def hex_wall(name="hex-wall.svg", r=22, cols=6, rows=6, seed=7, tones=None, grout=None, glaze=.38):
+def hex_wall(name="hex-wall.svg", r=22, cols=6, rows=6, seed=7, tones=None, grout=None, glaze=.38, tile=.965):
+    """tile = size of each hexagon relative to its cell (1 = no grout)."""
     rnd = random.Random(seed)
     W = math.sqrt(3) * r
     TW, TH = cols * W, rows * 1.5 * r
@@ -233,7 +234,7 @@ def hex_wall(name="hex-wall.svg", r=22, cols=6, rows=6, seed=7, tones=None, grou
             cx = W / 2 + i * W + (j % 2) * W / 2
             cy = r + j * 1.5 * r
             k = (i % cols, j % rows)
-            pts = " ".join(xy((cx + px * .93, cy + py * .93))
+            pts = " ".join(xy((cx + px * tile, cy + py * tile))
                            for px, py in (pt(r, a) for a in range(0, 360, 60)))
             shapes.append(f'<polygon points="{pts}" fill="{colour[k]}"/>')
             shapes.append(f'<polygon points="{pts}" fill="url(#g)" opacity="{n(sheen[k])}"/>')
@@ -360,7 +361,7 @@ if __name__ == "__main__":
     medallion()
     rosette_icon()
     hex_wall()
-    hex_wall("hex-wall-night.svg", seed=11, grout="#082a25",
+    hex_wall("hex-wall-night.svg", seed=11, grout="#0c302b", tile=.97,
              tones=["#0f3d38", "#124640", "#0d3631", "#16504a", "#0f3a35", "#1a5a52"], glaze=.2)
     hex_lines()
     lotus_frieze()
