@@ -1,4 +1,4 @@
-# Kingston Book Club · گروه کتاب‌خوانی کینگستون
+# Kingston Book Club · گروه کتاب‌ باز کینگستون
 
 A bilingual (English / فارسی) book-club website for GitHub Pages. It is built
 with Jekyll and plain modern CSS. The only JavaScript is a few lines that
