@@ -3,7 +3,8 @@ title: "گشت زمستانی در فورت هنری"
 title_alt: "Winter Outing at Fort Henry"
 date: "2023-01-28 14:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: الهام
 location: "Fort Henry, Kingston"
 summary: >-

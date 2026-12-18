@@ -3,7 +3,8 @@ title: "«سرنوشت ایران» و «چاره چیست»"
 book_author: احمد کسروی
 date: "2026-06-28 18:00"
 lang: fa
-genre: [Politics, History, Essays]
+category: [book]
+genre: [Politics, History]
 published: ۱۳۲۴
 host: AmirHossein
 location: "Walter Light Hall — Room 314"

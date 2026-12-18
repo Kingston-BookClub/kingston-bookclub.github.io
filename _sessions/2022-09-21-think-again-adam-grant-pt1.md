@@ -3,7 +3,8 @@ title: "Think Again (Part 1)"
 book_author: "Adam Grant"
 date: "2022-09-21 19:00"
 lang: en
-genre: [Non-fiction, Psychology, Self-help]
+category: [book]
+genre: [Psychology, Self-help]
 published: 2021
 host: Samira
 location: "Study room, An Clachan (Building 17)"

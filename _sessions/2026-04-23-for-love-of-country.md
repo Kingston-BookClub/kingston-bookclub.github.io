@@ -4,6 +4,7 @@ title_alt: "برای عشق به میهن"
 book_author: Maurizio Viroli
 date: "2026-04-23 18:00"
 lang: en
+category: [book]
 genre: [Politics, Philosophy]
 published: 1995
 host: Mohammad

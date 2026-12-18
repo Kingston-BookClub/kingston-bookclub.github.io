@@ -3,7 +3,9 @@ title: "The Art of Gathering (Part 2)"
 book_author: Priya Parker
 date: "2023-06-01 19:00"
 lang: en
-genre: [Non-fiction, Social]
+category: [book]
+genre: [Society]
+shelf: culture
 published: 2018
 host: Samira
 location: "Walter Light Hall — Room 302"

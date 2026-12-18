@@ -2,8 +2,10 @@
 title: "دفترچه اضطرار (گذار)، رضا پهلوی"
 title_alt: "Iran Prosperity Project — Emergency Phase Booklet"
 book_author: "پروژه شکوفایی ایران، زیر نظر رضا پهلوی"
+book: false
 date: "2026-03-12 18:00"
 lang: fa
+category: [book]
 genre: [Politics, Society]
 published: ۱۴۰۴
 host: Mohadese

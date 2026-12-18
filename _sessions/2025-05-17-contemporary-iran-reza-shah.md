@@ -3,6 +3,7 @@ title: "تاریخ معاصر ایران — رضاشاه"
 title_alt: "Contemporary History of Iran: Reza Shah"
 date: "2025-05-17 18:00"
 lang: fa
+category: [talk]
 genre: [History, Politics]
 host: سینا
 location: "Walter Light Hall — Room 314"

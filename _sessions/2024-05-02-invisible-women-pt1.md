@@ -4,7 +4,8 @@ title_alt: "زنان نامرئی"
 book_author: Caroline Criado Perez
 date: "2024-05-02 18:00"
 lang: en
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 published: 2019
 host: Samira
 summary: >-

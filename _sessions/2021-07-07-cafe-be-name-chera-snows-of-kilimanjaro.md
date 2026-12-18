@@ -4,7 +4,8 @@ title_alt: "The Cafe on the Edge of the World and The Snows of Kilimanjaro"
 book_author: "جان استرلکی و ارنست همینگوی"
 date: "2021-07-07 19:00"
 lang: fa
-genre: [Fiction, Short Stories, Self-help]
+category: [book]
+genre: [Fiction, Self-help]
 host: علیرضا
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

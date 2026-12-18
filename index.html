@@ -5,19 +5,30 @@ title: Home
 {%- assign now = site.time | date: '%s' | plus: 0 | minus: 21600 -%}
 {%- assign sorted = site.sessions | sort: 'date' -%}
 {%- assign next = nil -%}
-{%- assign past_count = 0 -%}{%- assign total_pages = 0 -%}
+{%- assign past_count = 0 -%}{%- assign book_count = 0 -%}{%- assign film_count = 0 -%}{%- assign talk_count = 0 -%}{%- assign seen_books = "|" -%}
 {%- for s in sorted -%}
   {%- assign ts = s.date | date: '%s' | plus: 0 -%}
-  {%- if ts >= now -%}
-    {%- unless next -%}{%- assign next = s -%}{%- endunless -%}
-  {%- else -%}
+  {%- if ts < now -%}
     {%- assign past_count = past_count | plus: 1 -%}
-    {%- if s.pages -%}{%- assign total_pages = total_pages | plus: s.pages -%}{%- endif -%}
+    {%- if s.category contains 'film' -%}{%- assign film_count = film_count | plus: 1 -%}{%- endif -%}
+    {%- if s.category contains 'talk' -%}{%- assign talk_count = talk_count | plus: 1 -%}{%- endif -%}
+    {%- comment -%} A "book" is one distinct work: parts of the same book count once; sessions with
+      book: false (talks, papers, booklets) are skipped; book_key merges a repeat session into the first. {%- endcomment -%}
+    {%- if s.book_author and s.book != false -%}
+      {%- assign key = s.book_key | default: s.slug | split: '-pt' | first -%}
+      {%- assign marker = key | prepend: '|' | append: '|' -%}
+      {%- unless seen_books contains marker -%}
+        {%- assign seen_books = seen_books | append: key | append: '|' -%}
+        {%- assign book_count = book_count | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- assign languages = site.sessions | map: 'lang' | uniq | size -%}
+{%- for s in sorted -%}
+  {%- assign ts = s.date | date: '%s' | plus: 0 -%}
+  {%- if ts >= now -%}{%- unless next -%}{%- assign next = s -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}
 {%- assign years = site.time | date: '%Y' | minus: site.club.founded -%}
-{%- assign quote = site.data.quotes | sample -%}
 
 <section class="hero">
   <div class="wrap hero-inner">
@@ -83,21 +94,40 @@ title: Home
 
 <section class="stats-band">
   <ul class="wrap stats">
-    <li><strong>{{ past_count }}</strong><span>books discussed</span></li>
-    <li><strong>{{ total_pages }}</strong><span>pages turned</span></li>
-    <li><strong>{{ languages }}</strong><span>languages</span></li>
-    <li><strong>{% if years < 1 %}1{% else %}{{ years }}{% endif %}</strong><span>{% if years > 1 %}years{% else %}year{% endif %} of reading</span></li>
+    <li><strong>{{ past_count }}</strong><span>sessions held</span></li>
+    <li><strong>{{ book_count }}+</strong><span>books discussed</span></li>
+    <li><strong>{{ talk_count }}</strong><span>talks &amp; workshops</span></li>
+    <li><strong>{{ film_count }}</strong><span>movie nights</span></li>
+    <li><strong>{% if years < 1 %}1{% else %}{{ years }}{% endif %}+</strong><span>{% if years > 1 %}years{% else %}year{% endif %} of reading</span></li>
   </ul>
 </section>
 
-{% if quote %}
+{%- assign quote = site.data.quotes | sample -%}
+{%- if quote -%}
 <section class="wrap band">
-  <figure class="quote hero-quote"{% if quote.lang == 'fa' %} lang="fa" dir="rtl"{% endif %}>
+  {%- comment -%} Server-rendered quote is the fallback; the script below swaps in a random one on every page load. {%- endcomment -%}
+  <figure class="quote hero-quote" id="home-quote">
     <blockquote><p>{{ quote.text }}</p></blockquote>
-    <figcaption>— {{ quote.who }}</figcaption>
+    <figcaption>— {{ quote.who }}{% if quote.source %}, <cite>{{ quote.source }}</cite>{% endif %}</figcaption>
   </figure>
+  <script>
+    (function () {
+      var quotes = {{ site.data.quotes | jsonify }};
+      var el = document.getElementById('home-quote');
+      if (!el || !quotes.length) return;
+      var q = quotes[Math.floor(Math.random() * quotes.length)];
+      el.querySelector('p').textContent = q.text;
+      var cap = el.querySelector('figcaption');
+      cap.textContent = '— ' + q.who;
+      if (q.source) {
+        var c = document.createElement('cite');
+        c.textContent = q.source;
+        cap.append(', ', c);
+      }
+    })();
+  </script>
 </section>
-{% endif %}
+{%- endif -%}
 
 <section class="wrap band">
   <h2 class="section-title"><span>How it works</span></h2>
@@ -105,9 +135,9 @@ title: Home
     <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
       <h3>Read</h3><p>We pick books together — fiction, poetry, history or ideas, in English or Persian.</p></li>
     <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
-      <h3>Meet</h3><p>{{ site.club.meeting_rhythm }} at {{ site.club.meeting_place }}. Tea is on us.</p></li>
+      <h3>Meet</h3><p>{{ site.club.meeting_rhythm }} usually at {{ site.club.meeting_place }}. Tea is on us.</p></li>
     <li class="reveal"><span class="step-icon" aria-hidden="true"></span>
-      <h3>Talk</h3><p>A host guides the conversation with a few questions. Every page of this site keeps the notes, quotes and photos.</p></li>
+      <h3>Talk</h3><p>A host guides the conversation with a few questions. We try to keep the files, notes, quotes and photos.</p></li>
   </ol>
   <p class="center"><a class="btn primary" href="{{ '/contact/' | relative_url }}">Join the club</a></p>
 </section>

@@ -3,7 +3,8 @@ title: "The Myth of Normal (Part 2)"
 book_author: "Gabor Maté (with Daniel Maté)"
 date: "2024-06-20 18:00"
 lang: en
-genre: [Non-fiction, Psychology]
+category: [book]
+genre: [Psychology]
 published: 2022
 host: Bahman
 location: "Walter Light Hall — Room 314"

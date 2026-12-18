@@ -1,8 +1,9 @@
 ---
-title: "صحبت دربارهٔ پژوهش یکی از اعضا"
-title_alt: "A Member's Research Talk"
+title: "Climate Change in Society Regulations"
+title_alt: "Elhams's Research Talk"
 date: "2023-03-08 19:30"
 lang: fa
+category: [talk]
 genre: [Culture]
 host: الهام
 location: "Study room, An Clachan (Building 17)"

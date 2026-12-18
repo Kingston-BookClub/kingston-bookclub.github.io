@@ -3,7 +3,8 @@ title: "پاتلاک و تولد یک‌سالگی کتاب‌باز"
 title_alt: "Potluck and First Anniversary of Ketab Baz"
 date: "2021-09-29 19:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"
 summary: >-

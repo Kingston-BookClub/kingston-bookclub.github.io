@@ -42,6 +42,7 @@ layout: default
           {% if page.host %}<div><dt>{{ t.host }}</dt><dd>{{ page.host }}</dd></div>{% endif %}
           {% if page.pages %}<div><dt>{{ t.pages }}</dt><dd>{% include num.html n=page.pages lang=page.lang %}</dd></div>{% endif %}
           {% if page.published %}<div><dt>{{ t.published }}</dt><dd>{{ page.published }}</dd></div>{% endif %}
+          {% if page.category %}<div><dt>{{ t.category }}</dt><dd>{% for c in page.category %}{% assign cat = site.data.categories[c] %}{% if page.lang == 'fa' %}{{ cat.label_fa }}{% else %}{{ cat.label }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}</dd></div>{% endif %}
           {% if page.genre %}<div><dt>{{ t.genre }}</dt><dd>{{ page.genre | join: ' · ' }}</dd></div>{% endif %}
         </dl>
         {% if upcoming %}

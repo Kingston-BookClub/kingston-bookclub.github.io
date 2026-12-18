@@ -3,7 +3,8 @@ title: "The Inevitable"
 book_author: Kevin Kelly
 date: "2026-01-08 18:00"
 lang: en
-genre: [Non-fiction, Technology]
+category: [book]
+genre: [Technology]
 published: 2016
 host: AmirHossein
 location: "Walter Light Hall — Room 314"

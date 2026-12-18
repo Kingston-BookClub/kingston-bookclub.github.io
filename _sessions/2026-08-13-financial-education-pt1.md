@@ -3,7 +3,8 @@ title: "Financial Education (Part 1)"
 title_alt: دانش مالی (بخش اول)
 date: "2026-08-13 18:00"
 lang: en
-genre: [Finance]
+category: [talk]
+genre: [Economics]
 host: Kasra
 location: "Walter Light Hall — Room 314"
 summary: >-

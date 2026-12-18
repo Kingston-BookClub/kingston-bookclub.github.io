@@ -5,6 +5,7 @@ book_author: "اریک‌امانوئل اشمیت"
 translator: "تینوش نظم‌جو"
 date: "2022-08-24 19:30"
 lang: fa
+category: [book]
 genre: [Drama, Philosophy]
 host: سمیرا
 location: "Courtyard, An Clachan (Building 17)"

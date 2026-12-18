@@ -4,6 +4,7 @@ title_alt: The Cherry Orchard (Part 2)
 book_author: آنتوان چخوف
 date: "2026-07-18 18:00"
 lang: fa
+category: [book]
 genre: [Drama, Classic]
 published: ۱۹۰۴
 host: Mohammad

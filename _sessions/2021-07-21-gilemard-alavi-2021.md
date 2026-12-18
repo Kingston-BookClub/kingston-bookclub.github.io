@@ -4,7 +4,8 @@ title_alt: "Gilemard"
 book_author: "بزرگ علوی"
 date: "2021-07-21 19:00"
 lang: fa
-genre: [Fiction, Short Stories, Classic]
+category: [book]
+genre: [Fiction, Classic]
 host: علیرضا
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

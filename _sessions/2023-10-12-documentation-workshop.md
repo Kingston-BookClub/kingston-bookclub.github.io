@@ -3,7 +3,8 @@ title: "کارگاه مستندسازی"
 title_alt: "Documentation Workshop"
 date: "2023-10-12 18:00"
 lang: fa
-genre: [Workshop]
+category: [talk]
+genre: [Technology]
 host: امیرحسین
 location: "Walter Light Hall — Room 312"
 summary: >-

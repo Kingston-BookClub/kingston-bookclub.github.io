@@ -4,7 +4,8 @@ title_alt: "Funny in Farsi"
 book_author: "فیروزه جزایری دوما"
 date: "2023-12-14 18:00"
 lang: fa
-genre: [Memoir, Society]
+category: [book]
+genre: [Biography & Memoir, Society]
 published: ۲۰۰۳
 host: سمیرا
 summary: >-

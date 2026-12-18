@@ -3,7 +3,8 @@
 A bilingual (English / فارسی) book-club website for GitHub Pages. It is built
 with Jekyll and plain modern CSS. The only JavaScript is a few lines that
 remember the light/dark theme choice, a small script that sends the forms
-without leaving the page, and the optional visit counter (below); everything
+without leaving the page, one that picks the random quote on the home page, one
+that pages the Library, and the optional visit counter (below); everything
 else works without it.
 
 ## Add a book or session (in the browser)
@@ -45,10 +46,12 @@ The site works out each session's status from its date:
 | field | meaning |
 |---|---|
 | `title`, `title_alt` | title, and an optional title in the other language |
-| `book_author`, `translator` | shown under the title |
+| `book_author`, `translator` | shown under the title (`book_author` only for sessions about a book, play, paper or booklet) |
+| `book_key`, `book` | optional, for the “books discussed” number on the home page. See [Categories and genres](#categories-and-genres) |
 | `date` | meeting date and time (Kingston time), e.g. `2027-02-18 18:00` |
 | `lang` | `en` or `fa` |
-| `genre` | list of genres; these become the filters on the Library page |
+| `category` | **required.** The kind of session, as a list: `book`, `film`, `talk`, `discussion`, `social`. The first is the main one; see [Categories and genres](#categories-and-genres) |
+| `genre` | **required.** The subject, as a list; the first one shows on the Library card. See [Categories and genres](#categories-and-genres) |
 | `pages`, `published`, `host`, `location`, `rating` (0–5) | optional facts |
 | `summary` | one or two sentences, shown on cards and in the page header |
 | `image` | optional cover image |
@@ -57,6 +60,45 @@ The site works out each session's status from its date:
 | `quotes` | list of `text`, `page` |
 | `questions` | discussion questions |
 | `gallery` | list of `src`, `caption` |
+
+### Categories and genres
+Every session has a **category** (what kind of evening it was) and a **genre**
+(what it was about). Both are lists, and both become filters on the Library page.
+
+**Category** (`category: [book]`): the first entry is the main one. Add a second
+when the evening was both, for example `[book, talk]` for a book with a member's
+presentation, or `[book, film]` when the film was watched too. The labels are
+in [`_data/categories.yml`](_data/categories.yml), shown on the Library page in
+alphabetical order.
+
+| key | label | use it for |
+|---|---|---|
+| `book` | Book | reading discussions: books, plays, stories, essays, booklets |
+| `discussion` | Discussion | open or topical discussions, podcast conversations, planning meetings |
+| `film` | Movie Nights | films, documentaries and screenings |
+| `social` | Social | hikes, potlucks, outings, game nights |
+| `talk` | Talks & Workshops | talks, presentations and workshops |
+
+**Genre** (`genre: [Fiction, Classic]`): the subject. The first one is shown on
+the Library card, so put the main subject first and `Classic` last. Use one of:
+Fiction, Drama, Classic, Biography & Memoir, History, Politics, Society,
+Philosophy, Psychology, Self-help, Science, Technology, Economics, Culture,
+Community (hikes, potlucks and other social evenings).
+
+**Cover colour** comes from the first matching genre in
+[`_data/shelves.yml`](_data/shelves.yml), so every part of a series looks the
+same. Use `shelf:` only to override one session.
+
+**Home-page numbers**
+- *Books discussed* counts distinct works, not sessions. Parts of one book
+  (`-pt1`, `-pt2`) count once. Give `book_key` the first session's file name
+  (without the date and `.md`) when the same book comes back later under a
+  different name, and put `book: false` on a session that has a `book_author`
+  but is not a book (a talk, a paper). A session about two books still counts as
+  one.
+- *Talks & workshops* and *movie nights* count the sessions that have that
+  category (a session with two categories counts in both). *Sessions held*
+  counts every past session. The `+` means "at least".
 
 ## Site settings
 
@@ -86,8 +128,10 @@ footer. To keep your own visits out, open the live site once and run
 `localStorage.setItem('skipgc', 't')` in the browser console. Leave the
 setting empty to turn statistics off.
 
-The menu is in `_data/navigation.yml`, the rotating quotes are in
-`_data/quotes.yml`, and the English/Persian UI labels are in `_data/i18n.yml`.
+The menu is in `_data/navigation.yml`. The quotes shown at random on the home
+page (a new one on every load) are in `_data/quotes.yml`, the session categories
+in `_data/categories.yml`, the cover colours in `_data/shelves.yml`, and the
+English/Persian UI labels in `_data/i18n.yml`.
 
 ## Fonts
 All fonts are self-hosted in `assets/fonts/` (open-licensed, no Google
@@ -133,10 +177,12 @@ If you have Ruby installed instead: `bundle install && bundle exec jekyll serve`
 
 ## What's included
 - Home page: tiled hero with the medallion, next-meeting card with a
-  scalloped date tile, recently read books, reading stats, a rotating quote,
-  and "how it works".
-- Library: every book on an arched cover, with language and genre filters done
-  in pure CSS (`:has()`).
+  scalloped date tile, recent sessions, club numbers (books discussed, talks &
+  workshops, movie nights, sessions held, years of reading), a random quote on
+  every load, and "how it works".
+- Library: every session on an arched cover, with language, category and genre
+  filters done in pure CSS (`:has()`). It shows 30 per page, with page buttons
+  above and below the list and a live count, using a small script.
 - Meetings: an upcoming and per-year timeline, plus a calendar feed
   (`/calendar.ics`, with `webcal://` subscribe links) and an "Add to Google
   Calendar" button for each upcoming book.
@@ -163,6 +209,7 @@ book_author: Antoine de Saint-Exupéry
 translator:
 date: 2026-10-15 18:00
 lang: en
+category: [book]
 genre: [Fiction, Classic, Philosophy]
 pages: 96
 published: 1943

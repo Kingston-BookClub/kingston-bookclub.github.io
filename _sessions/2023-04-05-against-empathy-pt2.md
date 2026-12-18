@@ -5,7 +5,8 @@ book_author: "پل بلوم"
 translator: "دنیا زندی"
 date: "2023-04-05 19:00"
 lang: fa
-genre: [Psychology, Non-fiction]
+category: [book]
+genre: [Psychology]
 published: ۲۰۱۶
 host: سمیرا
 location: "Kingston, Ontario"

@@ -3,7 +3,8 @@ title: "Stolen Focus"
 book_author: "Johann Hari"
 date: "2025-06-23 18:00"
 lang: en
-genre: [Non-fiction, Psychology, Society]
+category: [book]
+genre: [Psychology, Society]
 published: 2022
 host: "Behnaz"
 location: "Walter Light Hall — Room 314"

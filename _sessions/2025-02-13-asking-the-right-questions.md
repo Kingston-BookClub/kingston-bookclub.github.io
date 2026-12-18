@@ -4,7 +4,8 @@ title_alt: "راهنمای تفکر نقادانه"
 book_author: "M. Neil Browne and Stuart M. Keeley"
 date: "2025-02-13 17:30"
 lang: en
-genre: [Non-fiction, Workshop]
+category: [talk, book]
+genre: [Philosophy]
 published: 1981
 host: AmirHossein
 summary: >-

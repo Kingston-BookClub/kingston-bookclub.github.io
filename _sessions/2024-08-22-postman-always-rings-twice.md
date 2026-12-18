@@ -4,6 +4,7 @@ title_alt: "The Postman Always Rings Twice"
 book_author: "جیمز ام. کین"
 date: "2024-08-22 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۳۴
 host: "سمیرا"

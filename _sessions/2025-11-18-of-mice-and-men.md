@@ -4,6 +4,7 @@ title_alt: "Of Mice and Men"
 book_author: "جان اشتاین‌بک"
 date: "2025-11-18 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۳۷
 host: Mohammad

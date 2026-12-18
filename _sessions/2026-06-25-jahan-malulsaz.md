@@ -3,7 +3,8 @@ title: "جهان معلول‌ساز"
 book_author: نعیمه پورمحمدی
 date: "2026-06-25 18:00"
 lang: fa
-genre: [Non-fiction, Society, Philosophy]
+category: [book]
+genre: [Society, Philosophy]
 published: ۱۳۹۸
 host: Elham
 location: "Walter Light Hall — Room 314 (also online)"

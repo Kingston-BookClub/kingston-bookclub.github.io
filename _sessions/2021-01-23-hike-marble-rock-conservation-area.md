@@ -3,7 +3,8 @@ title: "هایک کتاب‌باز در ماربل راک"
 title_alt: "Book Club Hike at Marble Rock"
 date: "2021-01-23 10:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "Marble Rock Conservation Area"
 summary: >-

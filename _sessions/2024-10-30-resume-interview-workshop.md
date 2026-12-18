@@ -3,7 +3,8 @@ title: "Resume and Interview Workshop"
 title_alt: "کارگاه رزومه‌نویسی و آمادگی برای مصاحبه"
 date: "2024-10-30 18:00"
 lang: en
-genre: [Workshop]
+category: [talk]
+genre: [Self-help]
 host: AmirHossein
 location: "Walter Light Hall — Room 314"
 summary: >-

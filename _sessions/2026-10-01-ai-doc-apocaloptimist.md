@@ -3,7 +3,8 @@ title: "AI and Society: The AI Doc, or How I Became an Apocaloptimist"
 title_alt: "هوش مصنوعی و جامعه: مستند «The AI Doc»"
 date: "2026-10-01 18:00"
 lang: en
-genre: [Documentary, Technology, Society]
+category: [talk]
+genre: [Technology, Society]
 published: 2026
 host: امیرحسین
 location: "Walter Light Hall — Room 314"

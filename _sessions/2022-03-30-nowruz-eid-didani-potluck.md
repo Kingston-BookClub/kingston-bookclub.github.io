@@ -3,7 +3,8 @@ title: "جلسهٔ عیددیدنی نوروز ۱۴۰۱"
 title_alt: "Nowruz Get-Together (Eid Didani)"
 date: "2022-03-30 19:00"
 lang: fa
-genre: [Social, Culture]
+category: [social]
+genre: [Culture]
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"
 summary: >-

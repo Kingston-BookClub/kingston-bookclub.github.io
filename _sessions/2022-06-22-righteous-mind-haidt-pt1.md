@@ -4,7 +4,8 @@ title_alt: "The Righteous Mind"
 book_author: "جاناتان هایت"
 date: "2022-06-22 19:30"
 lang: fa
-genre: [Non-fiction, Psychology]
+category: [book]
+genre: [Psychology]
 published: ۲۰۱۲
 host: "قاسم"
 location: "Courtyard, An Clachan (Building 17)"

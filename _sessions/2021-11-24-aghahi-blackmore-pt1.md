@@ -5,7 +5,8 @@ book_author: "سوزان بلک‌مور"
 translator: "رضا رضایی"
 date: "2021-11-24 19:00"
 lang: fa
-genre: [Non-fiction, Psychology, Science]
+category: [book]
+genre: [Psychology, Science]
 host: "علیرضا"
 location: "Kingston, Ontario"
 summary: >-

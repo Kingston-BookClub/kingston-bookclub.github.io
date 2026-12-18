@@ -10,6 +10,7 @@ en:
   host: Host
   pages: Pages
   published: Published
+  category: Category
   genre: Genre
   rating: Club rating
   upcoming: Upcoming
@@ -21,7 +22,7 @@ en:
   download_ics: Subscribe to all meetings
   previous: Previous
   next: Next
-  back: All books
+  back: All sessions
   translator: Translator
   read_in: Read in
   months: [January, February, March, April, May, June, July, August, September, October, November, December]
@@ -35,6 +36,7 @@ fa:
   host: میزبان
   pages: تعداد صفحات
   published: سال انتشار
+  category: نوع
   genre: موضوع
   rating: امتیاز گروه
   upcoming: جلسه‌ی پیش رو
@@ -46,7 +48,7 @@ fa:
   download_ics: اشتراک در تقویم همه‌ی جلسه‌ها
   previous: قبلی
   next: بعدی
-  back: همه‌ی کتاب‌ها
+  back: همه‌ی جلسه‌ها
   translator: مترجم
   read_in: خوانده‌شده به زبان
   months: [ژانویه, فوریه, مارس, آوریل, مه, ژوئن, ژوئیه, اوت, سپتامبر, اکتبر, نوامبر, دسامبر]

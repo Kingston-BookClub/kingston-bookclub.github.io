@@ -2,9 +2,11 @@
 title: "AI Agents Workshop, and the paper “Homo agenticus”"
 title_alt: "کارگاه عامل‌های هوش مصنوعی و مقاله «Homo agenticus»"
 book_author: Paul M. Leonardi
+book: false
 date: "2026-10-15 18:00"
 lang: en
-genre: [Workshop, Technology, Society]
+category: [talk]
+genre: [Technology, Society]
 published: 2025
 host: Raheleh
 location: "Walter Light Hall — Room 314"

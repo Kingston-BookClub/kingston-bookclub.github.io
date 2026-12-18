@@ -4,6 +4,7 @@ title_alt: "Aliss at the Fire"
 book_author: "یون فوسه"
 date: "2023-10-26 18:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۲۰۰۴
 host: سمیرا

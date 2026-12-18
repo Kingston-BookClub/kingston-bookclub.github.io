@@ -4,6 +4,7 @@ title_alt: "A Guide to Dying with Medicinal Herbs"
 book_author: "عطیه عطارزاده"
 date: "2022-07-13 19:30"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۳۹۶
 host: "مریم"

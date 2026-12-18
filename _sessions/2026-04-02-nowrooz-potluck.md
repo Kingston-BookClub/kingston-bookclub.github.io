@@ -2,7 +2,8 @@
 title: "Nowrooz Potluck"
 date: "2026-04-02 18:00"
 lang: en
-genre: [Social, Culture]
+category: [social]
+genre: [Culture]
 host: Mohammad
 location: "Walter Light Hall — Room 302 (lounge)"
 summary: >-

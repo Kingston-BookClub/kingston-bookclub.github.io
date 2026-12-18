@@ -3,7 +3,8 @@ title: "Taxi Driver (Movie Night)"
 title_alt: "راننده تاکسی"
 date: "2023-04-27 19:00"
 lang: en
-genre: [Drama, Social]
+category: [film]
+genre: [Drama]
 published: 1976
 host: Hazhir
 location: "The Screening Room, Kingston"

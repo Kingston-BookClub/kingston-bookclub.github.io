@@ -4,6 +4,7 @@ title_alt: "A Farewell to Arms"
 book_author: "ارنست همینگوی"
 date: "2025-07-21 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۲۹
 host: "Mohammad"

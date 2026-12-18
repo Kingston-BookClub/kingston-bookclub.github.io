@@ -3,7 +3,8 @@ title: "پیاده‌روی زمستانی کتاب‌باز"
 title_alt: "Ketabbaz Winter Hike"
 date: "2021-02-06 10:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "Kingston, Ontario"
 summary: >-

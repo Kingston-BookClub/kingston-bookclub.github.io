@@ -4,7 +4,8 @@ title_alt: "The Subtle Art of Not Giving a F*ck (Part 2)"
 book_author: "مارک منسون"
 date: "2022-12-14 19:00"
 lang: fa
-genre: [Non-fiction, Self-help]
+category: [book]
+genre: [Self-help]
 published: ۲۰۱۶
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"

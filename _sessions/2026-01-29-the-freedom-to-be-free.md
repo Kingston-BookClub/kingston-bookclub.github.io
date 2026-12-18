@@ -5,7 +5,8 @@ book_author: Hannah Arendt
 translator: Farhad Salmanian
 date: "2026-01-29 18:00"
 lang: en
-genre: [Philosophy, Essays, Politics]
+category: [book]
+genre: [Philosophy, Politics]
 host: Mohammad
 location: "Walter Light Hall — Room 314"
 summary: >-

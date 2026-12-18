@@ -4,7 +4,8 @@ title_alt: "The Narrow Corridor"
 book_author: "دارون عجم‌اوغلو و جیمز رابینسون"
 date: "2023-09-07 18:00"
 lang: fa
-genre: [Non-fiction, Politics, Economics]
+category: [book]
+genre: [Politics, Economics]
 published: ۲۰۱۹
 host: "مرضیه"
 location: "Study room, An Clachan (Building 17)"

@@ -3,7 +3,8 @@ title: "مردی در تبعید ابدی"
 book_author: "نادر ابراهیمی"
 date: "2025-04-08 18:00"
 lang: fa
-genre: [Fiction, Biography]
+category: [book]
+genre: [Fiction, Biography & Memoir]
 published: ۱۳۷۵
 host: امیرحسین
 location: "Walter Light Hall — Room 314"

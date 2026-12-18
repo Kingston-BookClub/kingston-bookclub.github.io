@@ -5,7 +5,8 @@ book_author: "مولیر"
 translator: "محمدعلی جمال‌زاده"
 date: "2021-01-28 19:00"
 lang: fa
-genre: [Drama, Satire, Classic]
+category: [book]
+genre: [Drama, Classic]
 published: ۱۶۶۸
 host: "امین"
 location: "Online (Zoom)"

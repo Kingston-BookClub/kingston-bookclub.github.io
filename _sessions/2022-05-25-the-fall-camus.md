@@ -4,6 +4,7 @@ title_alt: "La Chute (The Fall)"
 book_author: "آلبر کامو"
 date: "2022-05-25 19:00"
 lang: fa
+category: [book]
 genre: [Fiction, Philosophy]
 published: ۱۹۵۶
 host: "مریم"

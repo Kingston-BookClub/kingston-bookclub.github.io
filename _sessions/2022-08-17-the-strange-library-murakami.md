@@ -4,6 +4,7 @@ title_alt: "The Strange Library"
 book_author: "هاروکی موراکامی"
 date: "2022-08-17 19:30"
 lang: fa
+category: [book]
 genre: [Fiction]
 host: سمیرا
 location: "Courtyard, An Clachan (Building 17)"

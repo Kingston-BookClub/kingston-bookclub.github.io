@@ -4,6 +4,7 @@ title_alt: "Ignorance"
 book_author: "میلان کوندرا"
 date: "2021-10-13 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۲۰۰۰
 host: "بهناز"

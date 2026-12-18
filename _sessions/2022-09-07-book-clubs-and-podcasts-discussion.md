@@ -3,7 +3,8 @@ title: "بوک‌کلاب‌ها، پادکست‌ها و گروه‌های کت
 title_alt: "Book Clubs, Podcasts and Reading Groups"
 date: "2022-09-07 19:00"
 lang: fa
-genre: [Culture, Social, Podcast]
+category: [discussion]
+genre: [Culture]
 host: آزاده
 location: "An Clachan (Building 17)"
 summary: >-

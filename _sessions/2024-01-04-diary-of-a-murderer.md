@@ -4,6 +4,7 @@ title_alt: "Diary of a Murderer"
 book_author: "کیم یونگ‌ها"
 date: "2024-01-04 18:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۲۰۱۳
 host: بهناز

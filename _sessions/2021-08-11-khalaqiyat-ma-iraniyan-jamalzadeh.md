@@ -3,7 +3,8 @@ title: "خلقیات ما ایرانیان"
 book_author: "محمدعلی جمالزاده"
 date: "2021-08-11 19:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 published: ۱۳۴۵
 host: علیرضا
 location: "Courtyard, An Clachan (Building 17)"

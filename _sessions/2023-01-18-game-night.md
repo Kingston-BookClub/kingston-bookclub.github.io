@@ -1,9 +1,10 @@
 ---
-title: "شب بازی"
+title: "Game Night"
 title_alt: "Game Night"
 date: "2023-01-18 19:15"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: سمیرا
 location: "A member's home"
 summary: >-

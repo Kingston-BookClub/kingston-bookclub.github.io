@@ -3,7 +3,8 @@ title: "The 17 Indisputable Laws of Teamwork (Part 1)"
 book_author: John C. Maxwell
 date: "2023-11-09 18:00"
 lang: en
-genre: [Non-fiction, Self-help]
+category: [book]
+genre: [Self-help]
 published: 2001
 host: Elham
 summary: >-

@@ -3,6 +3,7 @@ title: "How to Set Goals with Kaizen and Ikigai"
 book_author: Anthony Raymond
 date: "2026-02-04 18:00"
 lang: en
+category: [book]
 genre: [Self-help, Psychology]
 host: Ilmaz
 location: "Walter Light Hall — Room 314"

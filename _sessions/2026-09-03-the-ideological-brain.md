@@ -4,7 +4,8 @@ title_alt: مغز ایدئولوژیک
 book_author: Leor Zmigrod
 date: "2026-09-03 18:00"
 lang: en
-genre: [Non-fiction, Psychology, Science]
+category: [book]
+genre: [Psychology, Science]
 published: 2025
 host: Mohammad
 location: "Walter Light Hall — Room 314"

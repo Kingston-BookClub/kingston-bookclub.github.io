@@ -3,6 +3,7 @@ title: "Risk Management, Work and Life"
 title_alt: "مدیریت ریسک در کار و زندگی"
 date: "2026-11-05 18:00"
 lang: en
+category: [talk]
 genre: [Society, Self-help]
 host: Ilmaz
 location: "Walter Light Hall — Room 314"

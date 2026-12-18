@@ -3,6 +3,7 @@ title: "چارلز داروین"
 title_alt: "Charles Darwin"
 date: "2021-02-24 19:00"
 lang: fa
+category: [discussion]
 genre: [Science, Philosophy]
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

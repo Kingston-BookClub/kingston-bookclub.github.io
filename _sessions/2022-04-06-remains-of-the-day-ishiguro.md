@@ -4,6 +4,7 @@ title_alt: "The Remains of the Day"
 book_author: "کازوئو ایشی‌گورو"
 date: "2022-04-06 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۹۸۹
 host: "مریم"

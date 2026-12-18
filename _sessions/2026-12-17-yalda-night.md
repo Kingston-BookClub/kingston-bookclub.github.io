@@ -3,7 +3,8 @@ title: Yalda Night
 title_alt: "شب یلدا"
 date: "2026-12-17 18:00"
 lang: en
-genre: [Social, Culture]
+category: [social]
+genre: [Culture]
 host: AmirHossein
 location: "Walter Light Hall — Room 314"
 summary: >-

@@ -5,7 +5,8 @@ book_author: "مایکل نیگلر"
 translator: "فرهاد میثمی"
 date: "2022-10-26 19:00"
 lang: fa
-genre: [Non-fiction, Politics, Society]
+category: [book]
+genre: [Politics, Society]
 published: ۲۰۱۴
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"

@@ -4,7 +4,8 @@ title_alt: "Choice Theory"
 book_author: "ویلیام گلاسر"
 date: "2022-04-27 19:00"
 lang: fa
-genre: [Non-fiction, Psychology, Self-help]
+category: [book]
+genre: [Psychology, Self-help]
 published: ۱۹۹۸
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

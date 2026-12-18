@@ -3,7 +3,8 @@ title: "مستند «جنگ آب»"
 title_alt: "The Global Fight Over Water (DW Documentary)"
 date: "2021-03-31 19:00"
 lang: fa
-genre: [Documentary, Society]
+category: [film]
+genre: [Society]
 host: "علیرضا"
 location: "Online (Zoom)"
 summary: >-

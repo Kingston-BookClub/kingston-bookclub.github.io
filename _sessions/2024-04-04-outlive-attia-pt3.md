@@ -3,9 +3,10 @@ title: "Outlive (Part 3)"
 book_author: "Peter Attia (with Bill Gifford)"
 date: "2024-04-04 18:00"
 lang: en
-genre: [Non-fiction, Science]
+category: [book, talk]
+genre: [Science]
 published: 2023
-host: Samira
+host: Abdi
 summary: >-
   The third session on Peter Attia's Outlive, continuing the book after a break for Nowruz. Early disease
   detection came up in the discussion.

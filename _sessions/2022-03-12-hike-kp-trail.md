@@ -3,7 +3,8 @@ title: "هایک کتاب‌باز در مسیر K&P"
 title_alt: "Book Club Hike on the K&P Trail"
 date: "2022-03-12 10:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "K&P Trail"
 summary: >-

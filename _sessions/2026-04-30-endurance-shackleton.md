@@ -3,7 +3,8 @@ title: "Endurance: Shackleton's Expedition (Book and Documentary)"
 book_author: Alfred Lansing
 date: "2026-04-30 18:00"
 lang: en
-genre: [Adventure, History, Non-fiction]
+category: [book, film]
+genre: [History]
 published: 1959
 host: AmirHossein
 location: "Walter Light Hall — Room 314"

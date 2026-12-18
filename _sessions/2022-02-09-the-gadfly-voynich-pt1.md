@@ -4,6 +4,7 @@ title_alt: "The Gadfly (Part 1)"
 book_author: "اتل لیلیان وینیچ"
 date: "2022-02-09 19:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۸۹۷
 host: "مریم"

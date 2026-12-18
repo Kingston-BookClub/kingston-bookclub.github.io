@@ -4,7 +4,8 @@ title_alt: "گرایش‌های چهارگانه شخصیتی"
 book_author: Gretchen Rubin
 date: "2023-07-27 18:00"
 lang: en
-genre: [Non-fiction, Psychology, Self-help]
+category: [book]
+genre: [Psychology, Self-help]
 published: 2017
 host: Ehsan
 summary: >-

@@ -3,7 +3,8 @@ title: "هایک زمستانی کتاب‌باز در پاروتس بی"
 title_alt: "Winter Hike at Parrott's Bay"
 date: "2022-02-13 10:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "Parrott's Bay"
 summary: >-

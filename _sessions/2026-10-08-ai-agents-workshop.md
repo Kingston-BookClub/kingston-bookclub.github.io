@@ -3,7 +3,8 @@ title: AI Agents Workshop
 title_alt: "کارگاه عامل‌های هوش مصنوعی"
 date: "2026-10-08 18:00"
 lang: en
-genre: [Workshop, Technology]
+category: [talk]
+genre: [Technology]
 host: امیرحسین
 location: "Walter Light Hall — Room 314"
 summary: >-

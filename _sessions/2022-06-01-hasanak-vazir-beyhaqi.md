@@ -3,6 +3,7 @@ title: "به دار رفتن حسنک وزیر"
 book_author: "ابوالفضل بیهقی"
 date: "2022-06-01 19:30"
 lang: fa
+category: [book]
 genre: [History, Classic]
 host: "مریم"
 location: "Courtyard, An Clachan (Building 17)"

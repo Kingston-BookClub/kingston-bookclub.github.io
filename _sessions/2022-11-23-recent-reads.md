@@ -3,7 +3,8 @@ title: "کتاب‌هایی که اخیراً خواندیم"
 title_alt: "Books We Have Been Reading Lately"
 date: "2022-11-23 19:00"
 lang: fa
-genre: [Culture, Social]
+category: [discussion]
+genre: [Culture]
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"
 summary: >-

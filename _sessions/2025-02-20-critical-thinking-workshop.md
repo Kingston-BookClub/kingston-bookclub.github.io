@@ -2,9 +2,11 @@
 title: "کارگاه تفکر نقادانه"
 title_alt: "Critical Thinking Workshop"
 book_author: "ام. نیل براون و استوارت ام. کیلی"
+book_key: asking-the-right-questions
 date: "2025-02-20 17:30"
 lang: fa
-genre: [Workshop, Non-fiction]
+category: [talk, book]
+genre: [Philosophy]
 published: ۱۹۸۱
 host: امیرحسین
 location: "Walter Light Hall — Room 314"

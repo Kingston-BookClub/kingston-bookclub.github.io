@@ -3,9 +3,10 @@ title: "Outlive (Part 1)"
 book_author: "Peter Attia (with Bill Gifford)"
 date: "2024-02-29 18:00"
 lang: en
-genre: [Non-fiction, Science]
+category: [book, talk]
+genre: [Science]
 published: 2023
-host: Samira
+host: Abdi
 summary: >-
   The first book chosen from the club's reading vote: Peter Attia's Outlive, on longevity and preventive
   medicine. This session covered Part I (chapters 1-3), with a presentation by a member.

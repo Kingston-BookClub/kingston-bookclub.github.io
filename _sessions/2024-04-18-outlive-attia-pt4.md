@@ -3,9 +3,10 @@ title: "Outlive (Part 4)"
 book_author: "Peter Attia (with Bill Gifford)"
 date: "2024-04-18 18:00"
 lang: en
-genre: [Non-fiction, Science]
+category: [book, talk]
+genre: [Science]
 published: 2023
-host: Samira
+host: Abdi
 summary: >-
   The final session on Peter Attia's Outlive, finishing the book; the full slide deck prepared by the presenter was
   shared afterwards.

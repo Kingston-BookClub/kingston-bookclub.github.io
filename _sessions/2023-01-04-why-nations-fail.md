@@ -4,7 +4,8 @@ title_alt: "Why Nations Fail"
 book_author: "دارون عجم‌اوغلو و جیمز رابینسون"
 date: "2023-01-04 19:00"
 lang: fa
-genre: [Economics, Politics, Non-fiction]
+category: [book]
+genre: [Economics, Politics]
 published: ۲۰۱۲
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"

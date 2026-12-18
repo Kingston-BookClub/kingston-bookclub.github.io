@@ -4,7 +4,8 @@ title_alt: Notes from Underground
 book_author: فئودور داستایفسکی
 date: "2026-09-17 18:00"
 lang: fa
-genre: [Fiction, Classic, Philosophy]
+category: [book]
+genre: [Fiction, Philosophy, Classic]
 published: ۱۸۶۴
 host: امیرحسین
 location: "Walter Light Hall — Room 314"

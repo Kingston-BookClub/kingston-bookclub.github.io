@@ -3,6 +3,7 @@ title: "قصه‌های میر کفن‌پوش"
 book_author: "بهرام بیضایی"
 date: "2022-10-19 19:00"
 lang: fa
+category: [book]
 genre: [Drama]
 published: ۱۳۶۳
 host: سمیرا

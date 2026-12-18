@@ -3,7 +3,8 @@ title: "زیر آسمان‌های جهان"
 book_author: "داریوش شایگان و رامین جهانبگلو"
 date: "2021-08-19 18:00"
 lang: fa
-genre: [Non-fiction, Philosophy]
+category: [book]
+genre: [Philosophy]
 host: امیرحسین
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

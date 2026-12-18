@@ -3,7 +3,8 @@ title: "تاریخ و فرهنگ نوروز در ایران"
 title_alt: "The History and Culture of Nowruz in Iran"
 date: "2025-03-27 17:30"
 lang: fa
-genre: [Culture, History, Podcast]
+category: [discussion]
+genre: [Culture, History]
 host: محمد
 location: "Walter Light Hall — Room 314"
 summary: >-

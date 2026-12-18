@@ -4,7 +4,8 @@ title_alt: "Momma and the Meaning of Life (Part 1)"
 book_author: "اروین یالوم"
 date: "2020-11-18 19:30"
 lang: fa
-genre: [Short Stories, Psychology]
+category: [book]
+genre: [Fiction, Psychology]
 published: ۱۹۹۹
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

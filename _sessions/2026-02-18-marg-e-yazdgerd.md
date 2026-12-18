@@ -4,6 +4,7 @@ title_alt: "Death of Yazdgerd"
 book_author: "بهرام بیضایی"
 date: "2026-02-18 18:00"
 lang: fa
+category: [book]
 genre: [Drama, Culture]
 host: Mohammad
 location: "Walter Light Hall — Room 314"

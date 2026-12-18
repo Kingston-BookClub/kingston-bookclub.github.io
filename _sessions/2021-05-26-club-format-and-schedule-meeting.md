@@ -3,7 +3,8 @@ title: "نشست برنامه‌ریزی: قالب و زمان جلسه‌ها"
 title_alt: "Planning Meeting: Format and Schedule"
 date: "2021-05-26 20:00"
 lang: fa
-genre: [Social]
+category: [discussion]
+genre: [Culture]
 host: "علیرضا"
 location: "Online (Zoom)"
 summary: >-

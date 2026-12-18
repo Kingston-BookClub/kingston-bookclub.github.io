@@ -3,7 +3,8 @@ title: "آب به‌عنوان کالا"
 title_alt: "Water as a Commodity"
 date: "2021-04-07 19:00"
 lang: fa
-genre: [Documentary, Society]
+category: [discussion]
+genre: [Society]
 host: "علیرضا"
 location: "Online (Zoom)"
 summary: >-

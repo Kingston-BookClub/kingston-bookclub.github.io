@@ -4,7 +4,8 @@ title_alt: "Orientalism"
 book_author: "ادوارد سعید"
 date: "2024-02-15 18:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 published: ۱۹۷۸
 host: "محمد"
 summary: >-

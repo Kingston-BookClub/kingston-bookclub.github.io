@@ -4,7 +4,8 @@ title_alt: "On Tyranny"
 book_author: "تیموتی اسنایدر"
 date: "2022-11-30 19:00"
 lang: fa
-genre: [Non-fiction, Politics, History]
+category: [book]
+genre: [Politics, History]
 published: ۲۰۱۷
 host: مریم
 location: "Study room, An Clachan (Building 17)"

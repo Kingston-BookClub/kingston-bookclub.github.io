@@ -4,7 +4,8 @@ title_alt: "اصل‌گرایی"
 book_author: Greg McKeown
 date: "2024-08-01 18:00"
 lang: en
-genre: [Non-fiction, Self-help]
+category: [book]
+genre: [Self-help]
 published: 2014
 host: Amir
 location: "Walter Light Hall — Room 314"

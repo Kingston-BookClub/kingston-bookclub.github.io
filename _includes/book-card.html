@@ -1,6 +1,6 @@
 {%- assign s = include.s -%}
 {%- if s.lang == 'fa' -%}{%- assign fa = ' lang="fa" dir="rtl"' -%}{%- else -%}{%- assign fa = '' -%}{%- endif -%}
-<article class="book-card reveal" data-lang="{{ s.lang }}" data-genres="{% for g in s.genre %}{{ g | slugify }} {% endfor %}">
+<article class="book-card reveal"{% if include.hide %} hidden{% endif %} data-lang="{{ s.lang }}" data-category="{% for c in s.category %}{{ c }} {% endfor %}" data-genres="{% for g in s.genre %}{{ g | slugify }} {% endfor %}">
   <a class="book-link" href="{{ s.url | relative_url }}">
     {% include cover.html s=s %}
     <div class="book-meta">
@@ -11,6 +11,7 @@
   </a>
   <ul class="tags" aria-label="Tags">
     <li class="tag tag-lang">{{ site.data.i18n.languages[s.lang] }}</li>
-    {% for g in s.genre limit: 2 %}<li class="tag">{{ g }}</li>{% endfor %}
+    {% for c in s.category %}<li class="tag tag-category">{{ site.data.categories[c].label }}</li>{% endfor %}
+    {% if s.genre %}<li class="tag">{{ s.genre | first }}</li>{% endif %}
   </ul>
 </article>

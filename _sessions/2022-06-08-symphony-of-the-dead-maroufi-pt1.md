@@ -4,6 +4,7 @@ title_alt: "Symphony of the Dead"
 book_author: "عباس معروفی"
 date: "2022-06-08 19:30"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۳۶۸
 host: "علیرضا"

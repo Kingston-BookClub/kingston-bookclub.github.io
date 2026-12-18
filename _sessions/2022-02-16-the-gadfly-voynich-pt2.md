@@ -4,6 +4,7 @@ title_alt: "The Gadfly (Part 2)"
 book_author: "اتل لیلیان وینیچ"
 date: "2022-02-16 19:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۸۹۷
 host: "علیرضا"

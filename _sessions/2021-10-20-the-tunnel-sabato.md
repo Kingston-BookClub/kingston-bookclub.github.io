@@ -4,6 +4,7 @@ title_alt: "The Tunnel (El túnel)"
 book_author: "ارنستو ساباتو"
 date: "2021-10-20 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۹۴۸
 host: "ایمان"

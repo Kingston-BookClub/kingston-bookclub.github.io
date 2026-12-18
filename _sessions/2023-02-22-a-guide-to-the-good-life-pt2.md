@@ -5,7 +5,8 @@ book_author: "ویلیام بی. اروین"
 translator: "محمد یوسفی"
 date: "2023-02-22 19:00"
 lang: fa
-genre: [Philosophy, Non-fiction]
+category: [book]
+genre: [Philosophy]
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"
 summary: >-

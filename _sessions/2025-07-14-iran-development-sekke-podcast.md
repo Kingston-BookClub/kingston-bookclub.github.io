@@ -3,7 +3,8 @@ title: "توسعه ایران، پادکست سکه و گفت‌وگو با پو
 title_alt: "Iran's Development: the Sekke Podcast"
 date: "2025-07-14 18:00"
 lang: fa
-genre: [Economics, Podcast, Politics]
+category: [discussion]
+genre: [Economics, Politics]
 host: "Mohammad"
 location: "Walter Light Hall — Room 314"
 summary: >-

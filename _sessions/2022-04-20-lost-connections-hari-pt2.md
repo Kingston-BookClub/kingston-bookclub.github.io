@@ -4,7 +4,8 @@ title_alt: "Lost Connections"
 book_author: "یوهان هری"
 date: "2022-04-20 19:00"
 lang: fa
-genre: [Non-fiction, Psychology]
+category: [book]
+genre: [Psychology]
 published: ۲۰۱۸
 host: "امیرحسین"
 location: "Study room, An Clachan (Building 17)"

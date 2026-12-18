@@ -2,8 +2,10 @@
 title: "دنیای سوفی — هگل، کی‌یرکگور و رمانتیسم"
 title_alt: "Sophie's World — Hegel, Kierkegaard and Romanticism"
 book_author: "یوستین گردر"
+book_key: sophies-world
 date: "2021-02-04 19:00"
 lang: fa
+category: [book]
 genre: [Fiction, Philosophy]
 published: ۱۹۹۱
 host: "علیرضا"

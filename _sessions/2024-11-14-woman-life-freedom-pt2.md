@@ -3,6 +3,7 @@ title: "جنبش زن زندگی آزادی — بخش دوم"
 title_alt: "Woman, Life, Freedom (Part 2)"
 date: "2024-11-14 17:30"
 lang: fa
+category: [discussion]
 genre: [Politics, Society]
 host: محمد
 location: "Walter Light Hall — Room 314"

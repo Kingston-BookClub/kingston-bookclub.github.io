@@ -4,6 +4,7 @@ title_alt: "The Absolutely True Diary of a Part-Time Indian"
 book_author: "شرمن الکسی"
 date: "2021-03-17 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۲۰۰۷
 host: "امین"

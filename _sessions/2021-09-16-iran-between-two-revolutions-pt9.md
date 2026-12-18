@@ -4,7 +4,8 @@ title_alt: "Iran Between Two Revolutions (Part 9)"
 book_author: "یرواند آبراهامیان"
 date: "2021-09-16 18:00"
 lang: fa
-genre: [Non-fiction, History, Politics]
+category: [book]
+genre: [History, Politics]
 published: ۱۹۸۲
 host: "الهام"
 location: "Courtyard, An Clachan (Building 17)"

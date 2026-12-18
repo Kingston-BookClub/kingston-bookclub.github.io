@@ -4,7 +4,8 @@ title_alt: "تفکر نامطمئن"
 book_author: Annie Duke
 date: "2026-11-19 18:00"
 lang: en
-genre: [Non-fiction, Psychology, Self-help]
+category: [book]
+genre: [Psychology, Self-help]
 published: 2018
 host: Ilmaz
 summary: >-

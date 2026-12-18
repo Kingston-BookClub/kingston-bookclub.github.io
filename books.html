@@ -1,12 +1,13 @@
 ---
 title: The Library
 title_fa: کتابخانه
-lede: Every book we have read together, with notes, quotes, resources and photos from the evening.
+lede: Every book, film, talk and evening we have shared, with notes, quotes, resources and photos.
 layout: default
 permalink: /books/
 ---
 {%- assign sorted = site.sessions | sort: 'date' | reverse -%}
 {%- assign all_genres = site.sessions | map: 'genre' | join: '|' | split: '|' | uniq | sort -%}
+{%- assign cats = site.data.categories -%}
 {%- assign langs = site.sessions | map: 'lang' | uniq -%}
 
 <header class="page-hero">
@@ -22,12 +23,16 @@ permalink: /books/
 {%- for l in langs %}
 .library:has(#lang-{{ l }}:checked) .book-card:not([data-lang="{{ l }}"]) { display: none; }
 {%- endfor %}
-{%- for g in all_genres %}{% assign gs = g | slugify %}
-.library:has(#genre-{{ gs }}:checked) .book-card:not([data-genres~="{{ gs }}"]) { display: none; }
+{%- for c in cats %}
+.library:has(#cat-{{ c[0] }}:checked) .book-card:not([data-category~="{{ c[0] }}"]) { display: none; }
 {%- endfor %}
+{%- for g in all_genres %}{% if g != '' %}{% assign gs = g | slugify %}
+.library:has(#genre-{{ gs }}:checked) .book-card:not([data-genres~="{{ gs }}"]) { display: none; }
+{%- endif %}{%- endfor %}
 </style>
 
-<div class="wrap library band">
+{%- assign page_size = 30 -%}
+<div class="wrap library band" data-page-size="{{ page_size }}">
   <div class="filters" role="group" aria-label="Filter books">
     <fieldset>
       <legend>Language</legend>
@@ -35,14 +40,118 @@ permalink: /books/
       {% for l in langs %}<input type="radio" name="lang" id="lang-{{ l }}"><label for="lang-{{ l }}">{{ site.data.i18n.languages[l] }}</label>{% endfor %}
     </fieldset>
     <fieldset>
+      <legend>Category</legend>
+      <input type="radio" name="category" id="cat-all" checked><label for="cat-all">All</label>
+      {% for c in cats %}<input type="radio" name="category" id="cat-{{ c[0] }}"><label for="cat-{{ c[0] }}">{{ c[1].label }}</label>{% endfor %}
+    </fieldset>
+    <fieldset>
       <legend>Genre</legend>
       <input type="radio" name="genre" id="genre-all" checked><label for="genre-all">All</label>
-      {% for g in all_genres %}{% assign gs = g | slugify %}<input type="radio" name="genre" id="genre-{{ gs }}"><label for="genre-{{ gs }}">{{ g }}</label>{% endfor %}
+      {% for g in all_genres %}{% if g != '' %}{% assign gs = g | slugify %}<input type="radio" name="genre" id="genre-{{ gs }}"><label for="genre-{{ gs }}">{{ g }}</label>{% endif %}{% endfor %}
     </fieldset>
   </div>
 
-  <p class="muted count">{{ site.sessions | size }} sessions so far</p>
+  <p class="muted count" id="lib-count" aria-live="polite">{{ site.sessions | size }} sessions so far</p>
+  <nav class="lib-pages lib-pages-top" aria-label="Pages of sessions, top" hidden></nav>
   <div class="book-grid">
-    {% for s in sorted %}{% include book-card.html s=s %}{% endfor %}
+    {% for s in sorted %}
+      {%- if forloop.index > page_size %}{% assign off_page = true %}{% else %}{% assign off_page = false %}{% endif -%}
+      {% include book-card.html s=s hide=off_page %}
+    {% endfor %}
   </div>
+  <nav class="lib-pages" aria-label="Pages of sessions, bottom" hidden></nav>
 </div>
+<noscript><style>.book-card[hidden] { display: flex; }</style></noscript>
+
+{%- comment -%}
+  Filtering is pure CSS and works without JS (then everything is on one long page). This script adds paging:
+  it works out which cards match the chosen filters and shows only the current page of them.
+{%- endcomment -%}
+<script>
+  (function () {
+    var lib = document.querySelector('.library');
+    var out = document.getElementById('lib-count');
+    var navs = lib ? Array.prototype.slice.call(lib.querySelectorAll('.lib-pages')) : [];
+    if (!lib || !out || !navs.length) return;
+    var size = parseInt(lib.dataset.pageSize, 10) || 30;
+    var cards = Array.prototype.slice.call(lib.querySelectorAll('.book-card'));
+    var total = cards.length, page = 1, matches = cards;
+
+    function picked(name, prefix) {
+      var r = lib.querySelector('input[name="' + name + '"]:checked');
+      var v = r ? r.id.slice(prefix.length) : 'all';
+      return v === 'all' ? null : v;
+    }
+    function has(list, v) { return list.split(/\s+/).indexOf(v) > -1; }
+    function filter() {
+      var lang = picked('lang', 'lang-'), cat = picked('category', 'cat-'), genre = picked('genre', 'genre-');
+      matches = cards.filter(function (c) {
+        return (!lang || c.dataset.lang === lang) &&
+               (!cat || has(c.dataset.category, cat)) &&
+               (!genre || has(c.dataset.genres, genre));
+      });
+    }
+    function button(label, p, disabled, current) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.dataset.page = p;
+      b.disabled = !!disabled;
+      if (current) b.setAttribute('aria-current', 'page');
+      return b;
+    }
+    function render() {
+      var pages = Math.max(1, Math.ceil(matches.length / size));
+      page = Math.min(Math.max(page, 1), pages);
+      var from = (page - 1) * size, to = Math.min(from + size, matches.length);
+      cards.forEach(function (c) { c.hidden = true; });
+      matches.slice(from, to).forEach(function (c) { c.hidden = false; });
+
+      var filtered = matches.length !== total;
+      if (pages === 1) {
+        out.textContent = filtered ? matches.length + ' of ' + total + ' sessions' : total + ' sessions so far';
+      } else {
+        out.textContent = 'Showing ' + (from + 1) + '\u2013' + to + ' of ' + matches.length + (filtered ? ' matching' : '') + ' sessions';
+      }
+
+      navs.forEach(function (nav) {
+        nav.textContent = '';
+        nav.hidden = pages < 2;
+        if (pages < 2) return;
+        nav.appendChild(button('\u2039 Prev', page - 1, page === 1));
+        for (var i = 1; i <= pages; i++) nav.appendChild(button(String(i), i, false, i === page));
+        nav.appendChild(button('Next \u203A', page + 1, page === pages));
+      });
+    }
+    function go(p, push) {
+      page = p;
+      render();
+      if (push) history.pushState(null, '', page > 1 ? '#page-' + page : location.pathname + location.search);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      lib.querySelector('.filters').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    function fromHash() {
+      var m = /^#page-(\d+)$/.exec(location.hash);
+      page = m ? parseInt(m[1], 10) : 1;
+    }
+
+    navs.forEach(function (nav) {
+      nav.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b && !b.disabled) go(parseInt(b.dataset.page, 10), true);
+      });
+    });
+    lib.addEventListener('change', function () {
+      filter();
+      page = 1;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      render();
+    });
+    window.addEventListener('popstate', function () { fromHash(); render(); });
+    window.addEventListener('pageshow', function () { filter(); render(); });
+
+    fromHash();
+    filter();
+    render();
+  })();
+</script>

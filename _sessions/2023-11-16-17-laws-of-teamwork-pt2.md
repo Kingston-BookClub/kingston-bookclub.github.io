@@ -3,7 +3,8 @@ title: "The 17 Indisputable Laws of Teamwork (Part 2)"
 book_author: John C. Maxwell
 date: "2023-11-16 18:30"
 lang: en
-genre: [Non-fiction, Self-help]
+category: [book]
+genre: [Self-help]
 published: 2001
 host: Elham
 location: "Walter Light Hall — Room 308"

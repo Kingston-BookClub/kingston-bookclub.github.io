@@ -4,6 +4,7 @@ title_alt: "Reunion"
 book_author: "فرد اولمن"
 date: "2023-02-08 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۹۷۱
 host: سمیرا

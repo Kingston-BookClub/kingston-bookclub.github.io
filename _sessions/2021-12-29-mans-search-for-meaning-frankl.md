@@ -4,7 +4,8 @@ title_alt: "Man's Search for Meaning"
 book_author: "ویکتور فرانکل"
 date: "2021-12-29 19:00"
 lang: fa
-genre: [Memoir, Psychology, Philosophy]
+category: [book]
+genre: [Biography & Memoir, Psychology, Philosophy]
 published: ۱۹۴۶
 host: "بهزاد"
 location: "Online (Zoom)"

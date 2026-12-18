@@ -1,9 +1,11 @@
 ---
 title: "زیر آسمان‌های جهان — بخش اول"
 book_author: "داریوش شایگان و رامین جهانبگلو"
+book_key: zir-e-asemanhaye-jahan-shayegan
 date: "2021-12-08 19:00"
 lang: fa
-genre: [Non-fiction, Philosophy]
+category: [book]
+genre: [Philosophy]
 published: ۱۹۹۲
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

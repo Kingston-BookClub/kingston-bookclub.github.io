@@ -5,7 +5,8 @@ book_author: "ماکس وبر"
 translator: "محسن ثلاثی"
 date: "2021-08-26 18:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 host: علیرضا
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

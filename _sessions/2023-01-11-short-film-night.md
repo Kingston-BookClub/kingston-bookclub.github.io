@@ -3,7 +3,8 @@ title: "شب فیلم کوتاه"
 title_alt: "Short Film Night"
 date: "2023-01-11 19:00"
 lang: fa
-genre: [Culture, Social]
+category: [film]
+genre: [Culture]
 host: امیرحسین
 location: "Study room, An Clachan (Building 17)"
 summary: >-

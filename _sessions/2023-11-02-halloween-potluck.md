@@ -3,7 +3,8 @@ title: "پاتلاک هالووین"
 title_alt: "Halloween Potluck"
 date: "2023-11-02 19:00"
 lang: fa
-genre: [Social, Culture]
+category: [social]
+genre: [Culture]
 host: الهام
 location: "A member's home"
 summary: >-

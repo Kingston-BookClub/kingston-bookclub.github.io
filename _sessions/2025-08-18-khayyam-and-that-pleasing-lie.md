@@ -3,6 +3,7 @@ title: "خیام و آن دروغ دلاویز"
 book_author: "هوشنگ معین‌زاده"
 date: "2025-08-18 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Philosophy]
 host: "Ali"
 location: "Walter Light Hall — Room 314"

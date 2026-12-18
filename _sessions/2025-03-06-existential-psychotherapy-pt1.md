@@ -4,6 +4,7 @@ title_alt: "Existential Psychotherapy (Part 1)"
 book_author: "اروین یالوم"
 date: "2025-03-06 17:30"
 lang: fa
+category: [book]
 genre: [Psychology, Philosophy]
 published: ۱۹۸۰
 host: امیر

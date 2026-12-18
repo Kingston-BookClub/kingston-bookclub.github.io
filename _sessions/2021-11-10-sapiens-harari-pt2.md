@@ -5,7 +5,8 @@ book_author: "یووال نوح هراری"
 translator: "نیک گرگین"
 date: "2021-11-10 19:00"
 lang: fa
-genre: [Non-fiction, History]
+category: [book]
+genre: [History]
 published: ۲۰۱۱
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

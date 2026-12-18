@@ -3,7 +3,9 @@ title: "The Art of Gathering (Part 1)"
 book_author: Priya Parker
 date: "2023-05-18 19:00"
 lang: en
-genre: [Non-fiction, Social]
+category: [book]
+genre: [Society]
+shelf: culture
 published: 2018
 host: Azadeh
 location: "A member's home"

@@ -3,6 +3,7 @@ title: "کارل مارکس"
 title_alt: "Karl Marx"
 date: "2021-02-17 19:00"
 lang: fa
+category: [discussion]
 genre: [Philosophy, Society]
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

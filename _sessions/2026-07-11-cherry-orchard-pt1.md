@@ -4,6 +4,7 @@ title_alt: The Cherry Orchard (Part 1)
 book_author: آنتوان چخوف
 date: "2026-07-11 18:00"
 lang: fa
+category: [book]
 genre: [Drama, Classic]
 published: ۱۹۰۴
 host: Mohammad

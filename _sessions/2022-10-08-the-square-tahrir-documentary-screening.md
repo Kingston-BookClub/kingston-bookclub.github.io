@@ -3,7 +3,8 @@ title: "مستند «میدان تحریر»"
 title_alt: "The Square (2013)"
 date: "2022-10-08 19:00"
 lang: fa
-genre: [Documentary, Politics, History]
+category: [film]
+genre: [Politics, History]
 host: مریم
 location: "A member's home (screening room)"
 summary: >-

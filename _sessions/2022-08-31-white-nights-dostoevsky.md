@@ -4,6 +4,7 @@ title_alt: "White Nights"
 book_author: "فئودور داستایفسکی"
 date: "2022-08-31 19:30"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۸۴۸
 host: سمیرا

@@ -3,7 +3,8 @@ title: "The Body Keeps the Score"
 book_author: "Bessel van der Kolk"
 date: "2022-08-03 19:30"
 lang: en
-genre: [Non-fiction, Psychology]
+category: [book]
+genre: [Psychology]
 published: 2014
 pages: 464
 host: Samira

@@ -4,6 +4,7 @@ title_alt: "The Clown (Ansichten eines Clowns), Part 1"
 book_author: "هاینریش بل"
 date: "2023-04-12 19:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۶۳
 host: سمیرا

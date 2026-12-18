@@ -5,7 +5,8 @@ book_author: "پل بلوم"
 translator: "دنیا زندی"
 date: "2023-03-29 19:00"
 lang: fa
-genre: [Psychology, Non-fiction]
+category: [book]
+genre: [Psychology]
 published: ۲۰۱۶
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"

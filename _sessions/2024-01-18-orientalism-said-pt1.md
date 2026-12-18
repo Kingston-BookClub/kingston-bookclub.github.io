@@ -5,7 +5,8 @@ book_author: "ادوارد سعید"
 translator: "لطفعلی خنجی"
 date: "2024-01-18 18:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 published: ۱۹۷۸
 host: محمد
 summary: >-

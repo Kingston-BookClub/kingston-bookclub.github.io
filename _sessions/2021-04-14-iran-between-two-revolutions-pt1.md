@@ -4,7 +4,8 @@ title_alt: "Iran Between Two Revolutions (Part 1)"
 book_author: "یرواند آبراهامیان"
 date: "2021-04-14 19:00"
 lang: fa
-genre: [History, Politics, Non-fiction]
+category: [book]
+genre: [History, Politics]
 published: ۱۹۸۲
 host: "علیرضا"
 location: "Online (Zoom)"

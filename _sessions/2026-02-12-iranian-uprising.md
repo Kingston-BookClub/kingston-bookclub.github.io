@@ -2,6 +2,7 @@
 title: "قیام ایرانیان، چند مقاله و مناظره"
 date: "2026-02-12 18:00"
 lang: fa
+category: [discussion]
 genre: [Politics, Society]
 host: Mohammad
 location: "Walter Light Hall — Room 314"

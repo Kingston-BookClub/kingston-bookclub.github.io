@@ -2,9 +2,11 @@
 title: "گیله‌مرد"
 title_alt: "Gilemard"
 book_author: "بزرگ علوی"
+book_key: gilemard-alavi-2021
 date: "2024-07-04 18:00"
 lang: fa
-genre: [Fiction, Short Stories]
+category: [book]
+genre: [Fiction]
 host: "سمیرا"
 location: "Walter Light Hall — Room 314"
 summary: >-

@@ -5,6 +5,7 @@ book_author: "مارشال برمن"
 translator: "مراد فرهادپور"
 date: "2025-10-14 18:00"
 lang: fa
+category: [book]
 genre: [Philosophy, Society]
 published: ۱۹۸۲
 host: "محمد"

@@ -5,6 +5,7 @@ book_author: "رومن گاری"
 translator: "لیلی گلستان"
 date: "2021-03-10 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۹۷۵
 host: "سمیرا"

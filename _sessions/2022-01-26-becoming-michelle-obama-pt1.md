@@ -4,7 +4,8 @@ title_alt: "Becoming (Part 1)"
 book_author: "میشل اوباما"
 date: "2022-01-26 19:00"
 lang: fa
-genre: [Memoir, Biography, Non-fiction]
+category: [book]
+genre: [Biography & Memoir]
 published: ۲۰۱۸
 host: "بهناز"
 location: "Online (Zoom)"

@@ -4,7 +4,8 @@ title_alt: "A Nasty Story"
 book_author: "فیودور داستایفسکی"
 date: "2021-01-20 19:00"
 lang: fa
-genre: [Fiction, Short Stories, Classic]
+category: [book]
+genre: [Fiction, Classic]
 published: ۱۸۶۲
 host: "علیرضا"
 location: "Online (Zoom)"

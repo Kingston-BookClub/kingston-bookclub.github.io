@@ -4,6 +4,7 @@ title_alt: "Waiting for Godot"
 book_author: "ساموئل بکت"
 date: "2021-09-02 18:00"
 lang: fa
+category: [book]
 genre: [Drama, Classic]
 published: ۱۹۵۲
 host: سمیرا

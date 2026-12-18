@@ -1,15 +1,16 @@
 ---
-title: "تکه‌هایی از یک کل منسجم (جلسهٔ پاتلاک)"
+title: "تکه‌هایی از یک کل منسجم"
 book_author: "پونه مقیمی"
 date: "2023-08-24 19:30"
 lang: fa
-genre: [Non-fiction, Psychology, Self-help]
+category: [book]
+genre: [Psychology, Self-help]
 published: ۱۳۹۷
 host: "راضیه"
 location: "A member's home"
 summary: >-
   بحث دربارهٔ «تکه‌هایی از یک کل منسجم» نوشتهٔ پونه مقیمی، کتابی غیرداستانی دربارهٔ
-  خودشناسی، در قالب جلسهٔ پاتلاک.
+  خودشناسی.
 resources:
   - title: "تکه‌هایی از یک کل منسجم (طاقچه)"
     url: "https://taaghche.com/blog/1399/09/23/تکه-هایی-از-یک-کل-منسجم/"

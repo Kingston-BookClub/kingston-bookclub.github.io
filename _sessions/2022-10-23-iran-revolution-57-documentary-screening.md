@@ -3,7 +3,8 @@ title: "مستند «انقلاب ۵۷»"
 title_alt: "Iran Revolution (documentary series)"
 date: "2022-10-23 15:00"
 lang: fa
-genre: [Documentary, History, Politics]
+category: [film]
+genre: [History, Politics]
 host: مریم
 location: "A member's home"
 summary: >-

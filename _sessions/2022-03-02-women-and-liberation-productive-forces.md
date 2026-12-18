@@ -2,7 +2,8 @@
 title: "زن و رهایی نیروی تولید"
 date: "2022-03-02 19:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [discussion]
+genre: [Society]
 host: "مائده"
 location: "Study room, An Clachan (Building 17)"
 summary: >-

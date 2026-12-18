@@ -4,6 +4,7 @@ title_alt: "The Blue Bird"
 book_author: "موریس مترلینک"
 date: "2023-08-10 18:00"
 lang: fa
+category: [book]
 genre: [Drama, Classic]
 published: ۱۹۰۸
 host: "بهناز"

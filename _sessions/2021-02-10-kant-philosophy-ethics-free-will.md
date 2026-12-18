@@ -3,6 +3,7 @@ title: "کانت: اخلاق و جبر و اختیار"
 title_alt: "Kant: Ethics, Free Will and Determinism"
 date: "2021-02-10 19:00"
 lang: fa
+category: [discussion]
 genre: [Philosophy]
 host: "علیرضا"
 location: "Online (Zoom)"

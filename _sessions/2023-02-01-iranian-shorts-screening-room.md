@@ -3,7 +3,8 @@ title: "برنامهٔ فیلم‌های کوتاه ایرانی در Screening 
 title_alt: "Spotlight on Iran: Shorts Program at The Screening Room"
 date: "2023-02-01 18:00"
 lang: fa
-genre: [Culture, Social]
+category: [film]
+genre: [Culture]
 host: سمیرا
 location: "The Screening Room, Kingston"
 summary: >-

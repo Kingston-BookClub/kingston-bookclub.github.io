@@ -4,7 +4,8 @@ title_alt: "Once Upon a Time (Yeki Bud Yeki Nabud)"
 book_author: "محمدعلی جمالزاده"
 date: "2025-05-04 18:00"
 lang: fa
-genre: [Short Stories, Classic]
+category: [book]
+genre: [Fiction, Classic]
 published: ۱۳۰۰
 host: الهام
 summary: >-

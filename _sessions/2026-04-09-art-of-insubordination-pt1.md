@@ -4,6 +4,7 @@ title_alt: "هنر سرسختی و تسلیم نشدن"
 book_author: Todd Kashdan
 date: "2026-04-09 18:00"
 lang: en
+category: [book]
 genre: [Psychology, Self-help]
 published: 2022
 host: Ilmaz

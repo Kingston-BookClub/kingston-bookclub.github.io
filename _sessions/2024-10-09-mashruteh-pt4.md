@@ -3,6 +3,7 @@ title: "تاریخ انقلاب مشروطه — بخش چهارم"
 title_alt: "The Persian Constitutional Revolution (Part 4)"
 date: "2024-10-09 18:00"
 lang: fa
+category: [talk]
 genre: [History, Politics]
 host: سینا
 location: "Walter Light Hall — Room 314"

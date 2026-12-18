@@ -4,7 +4,8 @@ title_alt: "The Seventh Man"
 book_author: "هاروکی موراکامی"
 date: "2022-01-19 19:00"
 lang: fa
-genre: [Fiction, Short Stories]
+category: [book]
+genre: [Fiction]
 host: "الهام"
 location: "Online (Zoom)"
 summary: >-

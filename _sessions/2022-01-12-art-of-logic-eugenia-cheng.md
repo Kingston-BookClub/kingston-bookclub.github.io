@@ -4,7 +4,8 @@ title_alt: "The Art of Logic in an Illogical World"
 book_author: "یوجینا چنگ"
 date: "2022-01-12 19:00"
 lang: fa
-genre: [Non-fiction, Philosophy, Society]
+category: [book]
+genre: [Philosophy, Society]
 published: ۲۰۱۸
 host: "الهام"
 location: "Online (Zoom)"

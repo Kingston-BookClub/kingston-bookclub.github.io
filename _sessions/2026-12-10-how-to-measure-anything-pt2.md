@@ -4,7 +4,8 @@ title_alt: "چگونه هر چیزی را اندازه بگیریم"
 book_author: Douglas W. Hubbard
 date: "2026-12-10 18:00"
 lang: en
-genre: [Non-fiction, Economics, Science]
+category: [book]
+genre: [Economics, Science]
 published: 2007
 host: Ilmaz
 location: Online

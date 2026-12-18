@@ -3,7 +3,8 @@ title: "هایک کتاب‌باز در لندن بی"
 title_alt: "Book Club Hike at Landon Bay"
 date: "2022-02-20 10:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: "علیرضا"
 location: "Landon Bay"
 summary: >-

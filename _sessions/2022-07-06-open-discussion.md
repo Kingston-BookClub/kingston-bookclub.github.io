@@ -3,7 +3,8 @@ title: "بحث آزاد"
 title_alt: "Open Discussion"
 date: "2022-07-06 19:30"
 lang: fa
-genre: [Social]
+category: [discussion]
+genre: [Culture]
 host: "علیرضا"
 location: "Kingston, Ontario"
 summary: >-

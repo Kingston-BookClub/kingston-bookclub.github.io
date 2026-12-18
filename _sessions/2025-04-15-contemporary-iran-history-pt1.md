@@ -3,6 +3,7 @@ title: "تاریخ معاصر ایران — قسمت اول"
 title_alt: "Contemporary History of Iran (Part 1)"
 date: "2025-04-15 18:00"
 lang: fa
+category: [talk]
 genre: [History, Politics]
 host: سینا
 location: "Walter Light Hall — Room 314"

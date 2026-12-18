@@ -3,6 +3,7 @@ title: "رقص سوگ در ایران"
 title_alt: "Mourning Dance in Iran"
 date: "2026-02-26 18:00"
 lang: fa
+category: [discussion]
 genre: [Culture, Society]
 host: Ilmaz
 location: "Walter Light Hall — Room 314"

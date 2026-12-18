@@ -3,7 +3,8 @@ title: "پنج اقلیم حضور"
 book_author: "داریوش شایگان"
 date: "2021-08-04 19:00"
 lang: fa
-genre: [Essays, Philosophy, Poetry]
+category: [book]
+genre: [Philosophy]
 host: امیرحسین
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

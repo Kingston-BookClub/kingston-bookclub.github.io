@@ -3,7 +3,8 @@ title: "Set Boundaries, Find Peace"
 book_author: Nedra Glover Tawwab
 date: "2024-09-04 18:00"
 lang: en
-genre: [Psychology, Self-help, Non-fiction]
+category: [book]
+genre: [Psychology, Self-help]
 published: 2021
 host: Marzieh
 location: "Bracken Library — Room 126"

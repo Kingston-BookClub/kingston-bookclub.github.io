@@ -4,6 +4,7 @@ title_alt: "The Grapes of Wrath (Part 1)"
 book_author: "جان اشتاین‌بک"
 date: "2025-11-25 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۳۹
 host: محمد

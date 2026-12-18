@@ -5,6 +5,7 @@ book_author: "فرانتس کافکا"
 translator: "صادق هدایت"
 date: "2021-06-23 18:00"
 lang: fa
+category: [book]
 genre: [Fiction, Classic]
 published: ۱۹۱۵
 host: علیرضا

@@ -3,9 +3,10 @@ title: "Outlive (Part 2)"
 book_author: "Peter Attia (with Bill Gifford)"
 date: "2024-03-07 18:00"
 lang: en
-genre: [Non-fiction, Science]
+category: [book, talk]
+genre: [Science]
 published: 2023
-host: Samira
+host: Abdi
 summary: >-
   The second session on Peter Attia's Outlive, on the second part of the book, again with a member's presentation.
   It was held one week after Part 1 rather than the usual two.

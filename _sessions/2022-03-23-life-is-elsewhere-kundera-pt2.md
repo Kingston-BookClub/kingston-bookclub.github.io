@@ -4,6 +4,7 @@ title_alt: "Life Is Elsewhere"
 book_author: "میلان کوندرا"
 date: "2022-03-23 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 host: "علیرضا"
 location: "Study room, An Clachan (Building 17)"

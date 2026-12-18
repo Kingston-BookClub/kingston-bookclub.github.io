@@ -1,0 +1,18 @@
+# The kinds of session. Every session sets `category:` to a list of these keys,
+# e.g. `category: [book]` or `category: [book, talk]`; the first one is the main one.
+# The Library page shows the buttons in the order below, so keep it alphabetical by label.
+book:
+  label: Book
+  label_fa: کتاب
+discussion:
+  label: Discussion
+  label_fa: گفت‌وگو
+film:
+  label: Movie Nights
+  label_fa: شب فیلم
+social:
+  label: Social
+  label_fa: دورهمی
+talk:
+  label: Talks & Workshops
+  label_fa: سخنرانی و کارگاه

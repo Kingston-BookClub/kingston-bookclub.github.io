@@ -4,7 +4,7 @@
   Params: s (session), size ("" | "large")
 {%- endcomment -%}
 {%- assign s = include.s -%}
-{%- comment -%} Colour comes from the book's shelf (see _data/shelves.yml), not from chance. {%- endcomment -%}
+{%- comment -%} Colour comes from the session's shelf (see _data/shelves.yml), not from chance. {%- endcomment -%}
 {%- assign shelf = s.shelf -%}
 {%- unless shelf -%}
   {%- for rule in site.data.shelves -%}

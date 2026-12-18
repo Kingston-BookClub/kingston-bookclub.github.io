@@ -4,6 +4,7 @@ title_alt: "Sophie's World (Part 1)"
 book_author: "یوستین گردر"
 date: "2020-12-02 19:30"
 lang: fa
+category: [book]
 genre: [Fiction, Philosophy]
 published: ۱۹۹۱
 host: "علیرضا"

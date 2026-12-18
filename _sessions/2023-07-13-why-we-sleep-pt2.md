@@ -4,7 +4,8 @@ title_alt: "Why We Sleep"
 book_author: "متیو واکر"
 date: "2023-07-13 18:00"
 lang: fa
-genre: [Non-fiction, Science]
+category: [book, talk]
+genre: [Science]
 published: ۲۰۱۷
 host: "امیرحسین"
 location: "Walter Light Hall — Room 302"

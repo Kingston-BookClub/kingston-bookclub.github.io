@@ -4,7 +4,8 @@ title_alt: "گریزی از شکست نیست"
 book_author: Joe Moran
 date: "2024-11-28 17:30"
 lang: en
-genre: [Non-fiction, Psychology, Philosophy]
+category: [book]
+genre: [Psychology, Philosophy]
 published: 2020
 host: Mohammad
 location: "Walter Light Hall — Room 314"

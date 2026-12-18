@@ -3,7 +3,8 @@ title: "پاتلاک یلدا و کریسمس کتاب‌باز"
 title_alt: "Book Open Yalda and Christmas Potluck"
 date: "2023-12-23 18:00"
 lang: fa
-genre: [Culture, Social]
+category: [social]
+genre: [Culture]
 host: مرضیه
 location: "Kingston, Ontario"
 summary: >-

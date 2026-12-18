@@ -1,9 +1,10 @@
 ---
-title: "پاتلاک کتاب‌باز در منزل"
-title_alt: "Book Open Potluck at a Member's Home"
+title: "پاتلاک کتاب‌باز"
+title_alt: "Book Club Potluck"
 date: "2023-10-19 19:00"
 lang: fa
-genre: [Social]
+category: [social]
+genre: [Community]
 host: مرضیه
 location: "A member's home"
 summary: >-

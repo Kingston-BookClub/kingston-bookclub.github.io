@@ -4,6 +4,7 @@ title_alt: "Tao Te Ching"
 book_author: "لائوتسه"
 date: "2021-03-24 19:00"
 lang: fa
+category: [book]
 genre: [Philosophy, Classic]
 host: "سمیرا"
 location: "Online (Zoom)"

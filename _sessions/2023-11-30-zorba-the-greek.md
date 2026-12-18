@@ -5,6 +5,7 @@ book_author: "نیکوس کازانتزاکیس"
 translator: "محمد قاضی"
 date: "2023-11-30 18:00"
 lang: fa
+category: [book, film]
 genre: [Fiction, Classic]
 published: ۱۹۴۶
 host: مائده

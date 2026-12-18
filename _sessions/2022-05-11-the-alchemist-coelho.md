@@ -4,6 +4,7 @@ title_alt: "The Alchemist"
 book_author: "پائولو کوئلیو"
 date: "2022-05-11 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 published: ۱۹۸۸
 host: "الهام"

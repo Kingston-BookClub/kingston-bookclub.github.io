@@ -3,6 +3,7 @@ title: "فریدون سه پسر داشت"
 book_author: "عباس معروفی"
 date: "2022-09-14 19:00"
 lang: fa
+category: [book]
 genre: [Fiction]
 host: سمیرا
 location: "Study room, An Clachan (Building 17)"

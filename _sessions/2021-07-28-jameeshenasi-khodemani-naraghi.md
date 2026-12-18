@@ -3,7 +3,8 @@ title: "جامعه‌شناسی خودمانی (چرا درمانده‌ایم؟
 book_author: "حسن نراقی"
 date: "2021-07-28 19:00"
 lang: fa
-genre: [Non-fiction, Society]
+category: [book]
+genre: [Society]
 host: بهناز
 location: "Courtyard, An Clachan (Building 17)"
 summary: >-

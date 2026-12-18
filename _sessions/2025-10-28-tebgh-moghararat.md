@@ -3,7 +3,8 @@ title: "طبق مقررات"
 book_author: "عزیز نسین"
 date: "2025-10-28 18:00"
 lang: fa
-genre: [Satire, Fiction]
+category: [book]
+genre: [Fiction]
 host: "Mohammad"
 location: "Walter Light Hall — Room 314"
 summary: >-

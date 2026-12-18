@@ -4,7 +4,8 @@ title_alt: "Predictably Irrational"
 book_author: "دن اریلی"
 date: "2021-10-27 19:00"
 lang: fa
-genre: [Non-fiction, Psychology, Economics]
+category: [book]
+genre: [Psychology, Economics]
 published: ۲۰۰۸
 host: "امیرحسین"
 location: "Study room, An Clachan (Building 17)"

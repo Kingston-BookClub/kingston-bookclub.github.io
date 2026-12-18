@@ -3,6 +3,7 @@ title: "هوش مصنوعی: نگاهی کلی"
 title_alt: "Artificial Intelligence: An Overview"
 date: "2023-03-01 19:00"
 lang: fa
+category: [talk]
 genre: [Technology, Science]
 host: محمد
 location: "Study room, An Clachan (Building 17)"
