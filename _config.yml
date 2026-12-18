@@ -28,7 +28,7 @@ club:
   meeting_map: https://www.google.com/maps?q=Walter+Light+Hall,+19+Union+St,+Kingston,+ON&output=embed
   meeting_rhythm: Weekly, on Thursday evenings
   meeting_duration_minutes: 120
-  founded: 2023
+  founded: 2020
   copyright_year: 2027
   # Contact + "Suggest a book" forms are sent by Formspree (https://formspree.io).
   # Paste the form's endpoint here (https://formspree.io/f/xxxxxxxx).
