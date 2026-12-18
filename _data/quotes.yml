@@ -1,13 +1,62 @@
-# One quote is picked at random each time the site is rebuilt.
-- text: "A reader lives a thousand lives before he dies. The man who never reads lives only one."
-  who: George R. R. Martin
-- text: "بنی‌آدم اعضای یکدیگرند / که در آفرینش ز یک گوهرند"
-  who: سعدی
-  lang: fa
-- text: "We read to know we are not alone."
-  who: William Nicholson
-- text: "هر کسی کو دور ماند از اصل خویش / باز جوید روزگار وصل خویش"
-  who: مولانا
-  lang: fa
-- text: "There is no friend as loyal as a book."
-  who: Ernest Hemingway
+# One quote is shown at random each time the home page loads (see index.html).
+# Each entry: text, who, and optionally source (the work it comes from).
+- text: "A book must be the axe for the frozen sea within us."
+  who: Franz Kafka
+  source: Letter to Oskar Pollak, 1904
+- text: "Attention is the rarest and purest form of generosity."
+  who: Simone Weil
+  source: Letter to Joë Bousquet, 1942
+- text: "The mystery of human existence lies not in just staying alive, but in finding something to live for."
+  who: Fyodor Dostoevsky
+  source: The Brothers Karamazov
+- text: "Everything can be taken from a man but one thing: the last of the human freedoms — to choose one’s attitude in any given set of circumstances, to choose one’s own way."
+  who: Viktor Frankl
+  source: Man’s Search for Meaning
+- text: "The ideal subject of totalitarian rule is not the convinced Nazi or the convinced Communist, but people for whom the distinction between fact and fiction and the distinction between true and false no longer exist."
+  who: Hannah Arendt
+  source: The Origins of Totalitarianism
+- text: "It happened, therefore it can happen again: this is the core of what we have to say."
+  who: Primo Levi
+  source: The Drowned and the Saved
+- text: "Political language is designed to make lies sound truthful and murder respectable, and to give an appearance of solidity to pure wind."
+  who: George Orwell
+  source: Politics and the English Language
+- text: "Lock up your libraries if you like; but there is no gate, no lock, no bolt that you can set upon the freedom of my mind."
+  who: Virginia Woolf
+  source: A Room of One’s Own
+- text: "Love is the extremely difficult realisation that something other than oneself is real."
+  who: Iris Murdoch
+  source: The Sublime and the Good
+- text: "Whatever inspiration is, it’s born from a continuous “I don’t know.”"
+  who: Wisława Szymborska
+  source: Nobel Lecture, 1996
+- text: "We die. That may be the meaning of life. But we do language. That may be the measure of our lives."
+  who: Toni Morrison
+  source: Nobel Lecture, 1993
+- text: "Capable of being in uncertainties, mysteries, doubts, without any irritable reaching after fact and reason."
+  who: John Keats
+  source: Letter to his brothers, 1817
+- text: "He who knows only his own side of the case, knows little of that."
+  who: John Stuart Mill
+  source: On Liberty
+- text: "All the unhappiness of men arises from one single fact, that they cannot stay quietly in their own chamber."
+  who: Blaise Pascal
+  source: Pensées
+- text: "Life can only be understood backwards; but it must be lived forwards."
+  who: Søren Kierkegaard
+  source: Journals, 1843
+- text: "Seek and learn to recognize who and what, in the midst of the inferno, are not inferno, then make them endure, give them space."
+  who: Italo Calvino
+  source: Invisible Cities
+- text: "I have made a ceaseless effort not to ridicule, not to bewail, not to scorn human actions, but to understand them."
+  who: Baruch Spinoza
+  source: Political Treatise
+- text: "The struggle itself toward the heights is enough to fill a man’s heart. One must imagine Sisyphus happy."
+  who: Albert Camus
+  source: The Myth of Sisyphus
+- text: "Not everything that is faced can be changed, but nothing can be changed until it is faced."
+  who: James Baldwin
+  source: As Much Truth as One Can Bear, 1962
+- text: "Hope is not the conviction that something will turn out well, but the certainty that something makes sense, regardless of how it turns out."
+  who: Václav Havel
+  source: Disturbing the Peace
